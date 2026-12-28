@@ -184,7 +184,7 @@ body[data-sheet=save] .pane{flex:0 1 auto;padding-bottom:10px}.keep{display:flex
 <label class="k" id="cpuL"><input type="checkbox" id="cpu">不使用顯示卡（結果破碎時再勾）</label>
 <button id="tour2">看教學</button><button id="orgB">還原成原圖（全部重來）</button><button id="rmB">移除目前這張</button>
 <details id="keys"><summary>快速鍵</summary><dl><dt>去背</dt><dd>V 選取　L 描邊　W 點色　E 擦除　B 塗回</dd><dt>美化</dt><dd>K 裁切　J 消除　M 馬賽克　D 塗鴉　T 文字</dd><dt>美容</dt><dd>J 去瑕疵　F 推臉</dd><dt>畫面</dt><dd>空白鍵或 H 平移　C 對照　O 看原圖<br>Ctrl＋滾輪、Ctrl＋＋／－ 縮放　Ctrl＋0 看整張</dd><dt>筆刷</dt><dd>[ 變小　] 變大</dd><dt>圖層</dt><dd>Q 擺放　方向鍵微調　Ctrl＋D 複製　Delete 刪除<br>Shift＋點 多選　Ctrl＋A 全選　空白處拖曳 框選</dd><dt>其他</dt><dd>Ctrl＋Z 上一步　Ctrl＋Y 下一步<br>Ctrl＋C 複製成品　Ctrl＋V 貼上圖片　? 打開這份清單</dd></dl></details>
-<p id="note">圖片只在你的瀏覽器內處理，不會上傳。</p><p id="ver">版本 v14（2026-12-28）</p><p>辨識模型 ISNet（DIS）、MobileSAM、MediaPipe 臉部定位（Apache-2.0）；MI-GAN（MIT）；ONNX Runtime Web、JSZip（MIT）；圖示 Lucide（ISC）。</p></div>
+<p id="note">圖片只在你的瀏覽器內處理，不會上傳。</p><p id="ver">版本 v15（2026-12-28）</p><p>辨識模型 ISNet（DIS）、MobileSAM、MediaPipe 臉部定位（Apache-2.0）；MI-GAN（MIT）；ONNX Runtime Web、JSZip（MIT）；圖示 Lucide（ISC）。</p></div>
 <main>
 <nav id="tools" class="rail" aria-label="工具"><button data-t="move" class="comp" title="擺放（Q）"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg><span>擺放</span></button><button data-t="pick" data-m="cut" title="選取（V）"><svg class="i" aria-hidden="true"><use href="#i-square-dashed-mouse-pointer"/></svg><span>選取</span></button><button data-t="lasso" data-m="cut" title="描邊（L）"><svg class="i" aria-hidden="true"><use href="#i-lasso"/></svg><span>描邊</span></button><button data-t="wand" data-m="cut" title="點色（W）"><svg class="i" aria-hidden="true"><use href="#i-pipette"/></svg><span>點色</span></button><button data-t="erase" data-m="cut" title="擦除（E）"><svg class="i" aria-hidden="true"><use href="#i-eraser"/></svg><span>擦除</span></button><button data-t="keep" data-m="cut" title="塗回（B）"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg><span>塗回</span></button><button data-t="crop" data-m="edit" title="裁切（K）"><svg class="i" aria-hidden="true"><use href="#i-crop"/></svg><span>裁切</span></button><button data-t="heal" data-m="edit" title="消除（J）"><svg class="i" aria-hidden="true"><use href="#i-bandage"/></svg><span>消除</span></button><button data-t="mosaic" data-m="edit" title="馬賽克（M）"><svg class="i" aria-hidden="true"><use href="#i-grid-3x3"/></svg><span>馬賽克</span></button><button data-t="draw" data-m="edit" title="塗鴉（D）"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span>塗鴉</span></button><button data-t="spot" data-m="face" title="去瑕疵（J）"><svg class="i" aria-hidden="true"><use href="#i-bandage"/></svg><span>去瑕疵</span></button><button data-t="push" data-m="face" title="推臉（F）"><svg class="i" aria-hidden="true"><use href="#i-hand-grab"/></svg><span>推臉</span></button><button id="cText" data-m="edit" title="加入文字（T）"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span>文字</span></button><button data-t="pan" title="平移（H）"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg><span>平移</span></button><button data-p="cut"><svg class="i" aria-hidden="true"><use href="#i-wand-sparkles"/></svg><span>自動</span></button><button data-p="tone"><svg class="i" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>調色</span></button><button data-p="spec"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span>特效</span></button><button data-p="face"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg><span>美顏</span></button><button data-p="bg"><svg class="i" aria-hidden="true"><use href="#i-paint-bucket"/></svg><span>背景</span></button><button data-p="fx"><svg class="i" aria-hidden="true"><use href="#i-sticker"/></svg><span>外框陰影</span></button><button data-p="lay"><svg class="i" aria-hidden="true"><use href="#i-scaling"/></svg><span>調整</span></button><button data-p="lfx"><svg class="i" aria-hidden="true"><use href="#i-sticker"/></svg><span>外框陰影</span></button><button data-p="cv"><svg class="i" aria-hidden="true"><use href="#i-proportions"/></svg><span>畫布</span></button></nav><input id="cFile" type="file" accept="image/*" multiple hidden>
 <div id="left">
@@ -403,7 +403,7 @@ async function pump(){
 /* 忙碌時點的那一下先記著，輪到時自動接著做 */
 let zipWait=false;
 let saveQ=null;
-function free(end){busy=false;if(lateFaces())return;if(saveQ&&!saveQ.st&&!saveQ.need){const it=saveQ;saveQ=null;setTimeout(()=>msg('「'+it.name+'」處理好了',null,30000,[['下載',async()=>save(fname(it,S.fmt),await output(it,S.fmt))]]))}const p=pend;pend=null;if(p&&p.it==cur&&(p.pk==pk||!pk.pts.length)){pk.pts.push(p.op);return pickRun()}if(todo&&todo==pk&&(pk.L||pk.sub))return pickApply();todo=null;if(!end||items.some(i=>i.need))return pump();
+function free(end){busy=false;pickOn=null;if(lateFaces())return;if(saveQ&&!saveQ.st&&!saveQ.need){const it=saveQ;saveQ=null;setTimeout(()=>msg('「'+it.name+'」處理好了',null,30000,[['下載',async()=>save(fname(it,S.fmt),await output(it,S.fmt))]]))}const p=pend;pend=null;if(p&&p.it==cur&&(p.pk==pk||!pk.pts.length)){pk.pts.push(p.op);return pickRun()}if(todo&&todo==pk&&(pk.L||pk.sub))return pickApply();todo=null;if(!end||items.some(i=>i.need))return pump();
   ui();if(zipWait){zipWait=false;msg('全部處理好了',null,60000,[['下載 ZIP',zipAll]])}}
 /* 正在塗抹時先等放開，運算結果才套用，復原順序才不會亂 */
 const calm=async it=>{while(drag?.it==it&&drag.old)await new Promise(r=>setTimeout(r,60))};
@@ -584,7 +584,7 @@ const snapG=it=>({...Object.fromEntries(GK.map(k=>[k,it[k]])),pos:D.layers.filte
 function setG(it,{pos,...s}){Object.assign(it,s,{src:s.px,cut:mk(s.w,s.h),flat:null,mini:null,rt:null,emb:null,ai:null,lv:null,so:null,ob:undefined,cv:null,tone:false,nt:null});for(const[id,x,y]of pos||[]){const l=D.layers.find(l=>l.id==id);if(l){l.x=x;l.y=y}}cook(it);thumb(it);if(it==cur){reset();pend=null;crop=null;if(tool=='crop')cropStart();if(!onC)fit()}}
 /* M 設定變形；at 是新畫面中心對應到舊圖的位置，圖層才不會跳 */
 /* 去背或找臉算到一半時不能改形狀，否則算完的範圍會對不上 */
-const fixed=it=>(it.st=='處理中'||healing||busy&&pk.it===it)&&(msg('這張還在處理，完成後再改形狀',null,3500),true);
+let pickOn=null;const fixed=it=>(it.st=='處理中'||healing||busy&&(pk.it===it||pickOn===it))&&(msg('這張還在處理，完成後再改形狀',null,3500),true);
 function geo(it,w,h,M,at,fill){if(fixed(it))return false;flush(it);const old=snapG(it);reshape(it,w,h,M,at,fill);push(it,{geo:old});ui();draw()}
 const OPS={r:it=>[it.h,it.w,g=>g.transform(0,1,-1,0,it.h,0)],l:it=>[it.h,it.w,g=>g.transform(0,-1,1,0,0,it.w)],h:it=>[it.w,it.h,g=>g.transform(-1,0,0,1,it.w,0)],v:it=>[it.w,it.h,g=>g.transform(1,0,0,-1,0,it.h)]},UNOP={r:'l',l:'r',h:'h',v:'v'};
 function doOp(it,k){const[w,h,M]=OPS[k]({w:it.w,h:it.h});reshape(it,w,h,M,[it.w/2,it.h/2])}
@@ -713,23 +713,35 @@ const all=it=>({x:0,y:0,w:it.w,h:it.h});
 let rt;const rerender=()=>{clearTimeout(rt);const it=cur;rt=setTimeout(()=>{if(it&&items.includes(it)){it.old=false;cook(it);thumb(it);draw()}},60)};
 /* ---------- 暫存進度（使用者勾選才啟用，只存在這台電腦的瀏覽器） ---------- */
 let dbp;const DB=()=>dbp??=new Promise((ok,no)=>{const q=indexedDB.open('cutout-work',1);q.onupgradeneeded=()=>q.result.createObjectStore('w',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-const tx=async(mode,fn)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('w',mode),q=fn(t.objectStore('w'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})};
+let dbh;const tx=async(mode,fn)=>{const d=dbh=await DB();return new Promise((ok,no)=>{const t=d.transaction('w',mode),q=fn(t.objectStore('w'));if(mode=='readwrite')t.commit?.();t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})};
 const pipe=(u8,S)=>new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer();
 const st=new Map();
 const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
 const saving=new Map();
-function store(it){if(!S.auto2||it.demo&&!D.layers.some(l=>l.it==it))return;clearTimeout(st.get(it.id));const go=async()=>{clearTimeout(st.get(it.id));st.delete(it.id);saving.delete(it.id);if(!S.auto2||!items.includes(it))return;
-  try{it.blob??=await blobOf(it.org);if(it.px!==it.org)it.pxB??=await blobOf(it.px);const mask=await pipe(it.mask,new CompressionStream('gzip'));if(!S.auto2)return;await tx('readwrite',o=>o.put({id:it.id,name:it.name,blob:it.blob,px:it.px!==it.org?it.pxB:null,w:it.w,h:it.h,mask,adj:it.adj||null,fxp:it.fxp||null,bty:it.bty||null,wf:it.wf||null,faces:it.bty&&it.faces||null,dc:it.dc||null,from:it.from||null,lay:!!it.lay,demo:!!it.demo,vb:1}));await storeUn(it)}
-  catch(e){console.warn(e);S.auto2=$('auto2').checked=false;keep();msg('這個瀏覽器無法暫存，已關閉暫存功能',null,4500)}};saving.set(it.id,go);st.set(it.id,setTimeout(go,350))}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const f of[...saving.values()])f()});
+function store(it){if(!S.auto2||it.demo&&!D.layers.some(l=>l.it==it))return;clearTimeout(st.get(it.id));const fin=()=>{if(saving.get(it.id)===go)saving.delete(it.id)},go=async()=>{clearTimeout(st.get(it.id));st.delete(it.id);if(!S.auto2||!items.includes(it))return fin();
+  try{it.blob??=await blobOf(it.org);if(it.px!==it.org)it.pxB??=await blobOf(it.px);const mask=await pipe(it.mask,new CompressionStream('gzip'));if(!S.auto2||!items.includes(it))return fin();if(saving.has(it.id)&&saving.get(it.id)!==go)return;const sv=[it.blob,pxOf(it)];await tx('readwrite',o=>{o.delete('_l'+it.id);return o.put(recOf(it,mask))});it.svd=sv;it.bad=0;await storeUn(it);fin()}
+  catch(e){console.warn(e);const n=performance.now();/* 頁面正在關或切走時寫入會被中斷，不算失敗；同一瞬間的幾次只算一次 */if(!gone&&!document.hidden&&!(n-it.badT<700)){it.bad=(it.bad||0)+1;it.badT=n}if(!(it.bad>=3))return setTimeout(store,900,it);fin();S.auto2=$('auto2').checked=false;keep();msg('這個瀏覽器無法暫存，已關閉暫存功能',null,4500)}};saving.set(it.id,go);st.set(it.id,setTimeout(go,350))}
+const recOf=(it,mask,raw)=>({id:it.id,name:it.name,blob:it.blob,px:it.px!==it.org?it.pxB:null,w:it.w,h:it.h,mask,raw:!!raw,adj:it.adj||null,fxp:it.fxp||null,bty:it.bty||null,wf:it.wf||null,faces:it.bty&&it.faces||null,dc:it.dc||null,from:it.from||null,lay:!!it.lay,demo:!!it.demo,vb:1});
+/* 圖檔已經存過的，離開時只寫這次的改動（_l），下次開啟再合併；這樣來得及寫完 */
+const pxOf=it=>it.px!==it.org?it.pxB:null,lateOf=it=>{const{blob,px,...r}=recOf(it,it.mask,1);return{id:'_l'+it.id,r,un:keepUn(it)}};
+/* 回傳 true 表示全部都已送出 */
+function putNow(){if(!S.auto2||!saving.size)return true;if(!dbh)return false;let all=true;
+  try{const t=dbh.transaction('w','readwrite'),o=t.objectStore('w'),L=new Set([...saving.keys()].map(id=>items.find(i=>i.id==id)).filter(Boolean));
+    if(saving.has('_comp')){for(const it of used())if(!it.svd||saving.has(it.id))L.add(it);o.put(recC())}
+    for(const it of L){if(!it.svd||it.svd[0]!==it.blob||it.svd[1]!==pxOf(it)){all=false;continue}o.put(lateOf(it))}
+    t.commit?.()}catch(e){console.warn(e);all=false}return all}
+const leave=()=>{const ok=putNow();for(const f of[...saving.values()])f();return ok};
+let gone=false;addEventListener('pagehide',()=>{gone=true;putNow()});addEventListener('pageshow',()=>gone=false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
 /* 存最近的步驟；裁切會換掉整張圖，太大不存，所以只留裁切之後的 */
 const UB=LOW?8e6:24e6,sizeU=e=>(e.d?.byteLength??e.d?.data?.byteLength??0)+(e.v?.x?.byteLength??0)*2+400;
 function keepUn(it){const o=[];let n=0;for(let i=it.un.length-1;i>=0&&o.length<15;i--){const e=it.un[i];if(e.geo||(n+=sizeU(e))>UB)break;o.unshift(e)}return o}
 async function storeUn(it){if(S.auto2&&items.includes(it))await tx('readwrite',o=>o.put({id:'_u'+it.id,un:keepUn(it)})).catch(e=>console.warn('復原紀錄沒有存成',e))}
-const forget=id=>{clearTimeout(st.get(id));saving.delete(id);if(S.auto2)tx('readwrite',o=>{o.delete('_u'+id);return o.delete(id)}).catch(()=>{})};
+const forget=id=>{clearTimeout(st.get(id));saving.delete(id);if(S.auto2)tx('readwrite',o=>{o.delete('_u'+id);o.delete('_l'+id);return o.delete(id)}).catch(()=>{})};
 async function restore(){
-  const l=await tx('readonly',o=>o.getAll());
-  for(const v of l)if(v.id!='_comp'&&v.mask)try{const it=await addBlob(v.blob,v.name+'.x');if(!it)continue;if(it.w!=v.w||it.h!=v.h){items.splice(items.indexOf(it),1);continue}it.id=v.id;it.mask=new Uint8Array(await pipe(v.mask,new DecompressionStream('gzip')));for(const k of['adj','fxp','bty','wf','faces','dc','from'])it[k]=v[k]||undefined;it.lay=!!v.lay;it.demo=!!v.demo;
+  const l=await tx('readonly',o=>o.getAll()),late=new Set();
+  for(const v of l.filter(v=>v.id.startsWith('_l'))){const m=l.find(q=>q.id==v.r.id);if(!m){tx('readwrite',o=>o.delete(v.id)).catch(()=>{});continue}Object.assign(m,v.r);late.add(m.id);const u=l.find(q=>q.id=='_u'+m.id);if(u)u.un=v.un;else l.push({id:'_u'+m.id,un:v.un})}
+  for(const v of l)if(v.id!='_comp'&&v.mask)try{const it=await addBlob(v.blob,v.name+'.x');if(!it)continue;if(it.w!=v.w||it.h!=v.h){items.splice(items.indexOf(it),1);continue}it.id=v.id;it.mask=v.raw?v.mask:new Uint8Array(await pipe(v.mask,new DecompressionStream('gzip')));for(const k of['adj','fxp','bty','wf','faces','dc','from'])it[k]=v[k]||undefined;it.lay=!!v.lay;it.demo=!!v.demo;it.blob=v.blob;it.svd=[v.blob,v.px||null];if(late.has(v.id))setTimeout(store,1500,it);
     if(v.px){const b=await createImageBitmap(v.px);it.px=mk(it.w,it.h);it.px.getContext('2d').drawImage(b,0,0);it.src=it.px;it.pxB=v.px;b.close()}cook(it)}catch(e){console.warn(e)}
   for(const v of l)if(v.id.startsWith('_u')){const it=items.find(i=>i.id==v.id.slice(2));if(it&&Array.isArray(v.un)){it.un=v.un;for(const e of it.un)clock=Math.max(clock,e.t||0)}}
   await loadC(l);clock++;
@@ -872,7 +884,7 @@ async function pickRun(){
   if(busy){me.pts.pop();pend={it,pk:me,op:p};me.it=it;return msg('上一步還在處理，完成後會自動接著選',null,4000)}
   me.it=it;if(!p[2]&&!me.L&&!me.sub){if(!isCut(it)){me.pts=[];msg('先點要留的東西，再用「不要的」去掉多餘的部分',null,4000);ui();draw();return}me.sub=true}
   if(me.sub&&p[2]){me.sub=false;me.pts=[p];me.hist=[];me.fut=[];me.L=me.cut=null}
-  busy=true;stopped=false;$('msg').hidden=true;ui();draw();
+  busy=true;pickOn=it;stopped=false;$('msg').hidden=true;ui();draw();
   try{
     await prep('pick');
     if(!it.emb){plan('分析圖片（這張第一次選取）',{enc:1});const iv=setInterval(progress,200);try{const s0=it.src,e=await encode(s0,all(it));if(it.src!==s0){me.pts=[];busy=false;msg('');msg('圖片剛剛改過，請再點一次',null,3000);ui();draw();return free()}for(const o of items)if(o!=it)o.emb=null;it.emb=e}finally{clearInterval(iv);J.on=false}}
@@ -1005,7 +1017,7 @@ const saved=()=>{dirty=false;if(IOS)msg('已下載，在「檔案」App 的「�
 for(const i of['share','share2'])$(i).hidden=!SHARE;
 async function shareIt(name,make){try{const b=await make();await navigator.share({files:[new File([b],name,{type:b.type})]});dirty=false}catch(e){if(e.name=='AbortError')return;console.warn(e);msg(e.name=='NotAllowedError'?'準備好了，請再按一次「存到照片／分享」':'這個瀏覽器不能分享，請改用下載',null,5000)}}
 $('share').onclick=()=>shareIt(fname(cur,S.fmt),()=>output(cur,S.fmt));$('share2').onclick=()=>{const f=$('fmt2').value;shareIt('合成圖.'+(f=='jpeg'?'jpg':f),()=>flat(f))};
-addEventListener('beforeunload',e=>{if(S.auto2&&saving.size){for(const f of[...saving.values()])f();e.preventDefault();e.returnValue='';return}if(dirty&&!S.auto2&&(D.layers.length||items.some(i=>!i.demo&&(i.un.length||isCut(i)||i.adj||i.bty||i.fxp)))){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(S.auto2&&saving.size){if(leave())return;e.preventDefault();e.returnValue='';return}if(dirty&&!S.auto2&&(D.layers.length||items.some(i=>!i.demo&&(i.un.length||isCut(i)||i.adj||i.bty||i.fxp)))){e.preventDefault();e.returnValue=''}});
 async function copyIt(make){try{msg('複製中…');await navigator.clipboard.write([new ClipboardItem({'image/png':make()})]);dirty=false;msg('');msg(LOW?'已複製，可以直接貼到聊天或筆記':'已複製，可直接貼到 PowerPoint 或 Word',null,3000);return true}catch(e){console.warn(e);msg('');msg('瀏覽器不允許複製圖片，請改用下載',null,4000)}}
 async function save(filename,data){
   if(data.type=='image/png')filename=filename.replace(/\.webp$/,'.png');
@@ -1196,10 +1208,11 @@ function flat(fmt){const c=mk(D.w,D.h),g=c.getContext('2d'),bg=D.bg||(fmt=='jpeg
 $('save2').onclick=async()=>{const f=$('fmt2').value;await save('合成圖.'+(f=='jpeg'?'jpg':f),await flat(f))};
 $('copy2').onclick=async()=>{const l=selC();if(await copyIt(()=>flat('png'))&&l){clip={...l};msg('已複製整張合成圖。在這裡按 Ctrl+V 會再貼一份「'+(l.kind=='text'?'文字':l.name)+'」',null,4500)}};
 /* ---------- 暫存 ---------- */
-let sct;function saveC(){if(!S.auto2)return;clearTimeout(sct);const go=async()=>{clearTimeout(sct);saving.delete('_comp');if(!S.auto2)return;try{
+let sct;function saveC(){if(!S.auto2)return;clearTimeout(sct);const go=async()=>{clearTimeout(sct);if(S.auto2)try{
   for(const it of used())store(it);
-  await tx('readwrite',o=>o.put({id:'_comp',w:D.w,h:D.h,bg:D.bg,layers:refsOf(D),un:undoC.slice(-12).map(p=>({...p,layers:refsOf(p)}))}));
-  }catch(e){console.warn(e)}};saving.set('_comp',go);sct=setTimeout(go,500)}
+  await tx('readwrite',o=>o.put(recC()));
+  }catch(e){console.warn(e)}if(saving.get('_comp')===go)saving.delete('_comp')};saving.set('_comp',go);sct=setTimeout(go,500)}
+const recC=()=>({id:'_comp',w:D.w,h:D.h,bg:D.bg,layers:refsOf(D),un:undoC.slice(-12).map(p=>({...p,layers:refsOf(p)}))});
 const refsOf=p=>p.layers.map(({it,...l})=>({...l,ref:it?.id}));
 async function loadC(list){const c=list.find(v=>v.id=='_comp');if(!c)return;
   /* 舊版（v7 以前）存的背景照片與「用原圖」圖層，換成現在的格式 */
