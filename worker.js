@@ -1,5 +1,5 @@
 // 背景執行緒：ISNet 去背（1024×1024 遮罩）與 MobileSAM 點選主體。兩個模型各自要用才載入。
-let ort, bytes, session, engine, enc, dec, cap = 65536;
+let ort, bytes, session, engine, enc, dec, fdet, fmesh, fill, cap = 65536;
 // ONNX Runtime 固定要求 4 GB 共享記憶體，iPhone 會拒絕（RangeError）；改成依裝置設上限，被拒就減半再試。
 {
   const M = WebAssembly.Memory;
@@ -61,6 +61,22 @@ onmessage = async ({ data: m }) => {
     } else if (m.type === 'pick-image') {
       const r = await enc.run({ input_image: new ort.Tensor('float32', m.x, [m.h, m.w, 3]) });
       out = new Float32Array(r.image_embeddings.data);
+    } else if (m.type === 'face-init') {
+      fdet = await ort.InferenceSession.create(new Uint8Array(m.det), { executionProviders: ['wasm'] });
+      fmesh = await ort.InferenceSession.create(new Uint8Array(m.mesh), { executionProviders: ['wasm'] });
+      out = 'ok';
+    } else if (m.type === 'face-det') {
+      const r = await fdet.run({ x: new ort.Tensor('float32', m.x, [1, 3, 128, 128]) });
+      out = new Float32Array(896 * 17); out.set(r.reg.data); out.set(r.cls.data, 896 * 16);
+    } else if (m.type === 'face-mesh') {
+      const r = await fmesh.run({ x: new ort.Tensor('float32', m.x, [1, 3, 192, 192]) });
+      out = new Float32Array(1405); out.set(r.pts.data); out[1404] = r.flag.data[0];
+    } else if (m.type === 'fill-init') {
+      fill = await ort.InferenceSession.create(new Uint8Array(m.model), { executionProviders: ['wasm'] });
+      out = 'ok';
+    } else if (m.type === 'fill') {
+      const r = await fill.run({ x: new ort.Tensor('float32', m.x, [1, 4, 512, 512]) });
+      out = new Float32Array(r.y.data);
     } else if (m.type === 'pick') out = await decode(m);
     else if (m.type === 'sizes') out = await decode(m, true);
     else {
