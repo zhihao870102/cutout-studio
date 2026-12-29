@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#404545">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="去背修圖"><meta property="og:description" content="去背、圖片美化、人像美容，還能疊圖層。圖片只在你的瀏覽器裡處理，不會上傳。"><meta property="og:url" content="https://zhihao870102.github.io/cutout-studio/"><meta property="og:image" content="https://zhihao870102.github.io/cutout-studio/thumb.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://zhihao870102.github.io/count.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
 <style>
@@ -1066,13 +1067,13 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.use
 const SHARE=LOW&&!window.claude&&(()=>{try{return navigator.canShare({files:[new File(['a'],'a.png',{type:'image/png'})]})}catch{return false}})();
 const saved=()=>{dirty=false;if(IOS)msg('已下載，在「檔案」App 的「下載項目」裡'+(SHARE?'。想放進相簿請按「存到照片／分享」':''),null,6000)};
 for(const i of['share','share2'])$(i).hidden=!SHARE;
-async function shareIt(name,make){try{const b=await make();await navigator.share({files:[new File([b],name,{type:b.type})]});dirty=false}catch(e){if(e.name=='AbortError')return;console.warn(e);msg(e.name=='NotAllowedError'?'準備好了，請再按一次「存到照片／分享」':'這個瀏覽器不能分享，請改用下載',null,5000)}}
+async function shareIt(name,make){try{const b=await make();await navigator.share({files:[new File([b],name,{type:b.type})]});dirty=false;window.countUse?.('去背修圖：下載')}catch(e){if(e.name=='AbortError')return;console.warn(e);msg(e.name=='NotAllowedError'?'準備好了，請再按一次「存到照片／分享」':'這個瀏覽器不能分享，請改用下載',null,5000)}}
 $('share').onclick=()=>shareIt(fname(cur,S.fmt),()=>output(cur,S.fmt));$('share2').onclick=()=>{const f=$('fmt2').value;shareIt('合成圖.'+(f=='jpeg'?'jpg':f),()=>flat(f))};
 addEventListener('beforeunload',e=>{if(S.auto2&&saving.size){if(leave())return;e.preventDefault();e.returnValue='';return}if(dirty&&!S.auto2&&(D.layers.length||items.some(i=>!i.demo&&(i.un.length||isCut(i)||i.adj||i.bty||i.fxp)))){e.preventDefault();e.returnValue=''}});
 async function copyIt(make){try{msg('複製中…');await navigator.clipboard.write([new ClipboardItem({'image/png':make()})]);dirty=false;msg('');msg(LOW?'已複製，可以直接貼到聊天或筆記':'已複製，可直接貼到 PowerPoint 或 Word',null,3000);return true}catch(e){console.warn(e);msg('');msg('瀏覽器不允許複製圖片，請改用下載',null,4000)}}
 async function save(filename,data){
   if(data.type=='image/png')filename=filename.replace(/\.webp$/,'.png');
-  const d=await dlp;if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();saved();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return}
+  const d=await dlp;if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();saved();window.countUse?.('去背修圖：下載');setTimeout(()=>URL.revokeObjectURL(a.href),60000);return}
   try{await d.save({filename,data});saved()}catch(e){console.warn(e);msg('沒有存檔，可再按一次下載',null,3500)}
 }
 $('save').onclick=async()=>{const it=cur,go=async()=>save(fname(it,S.fmt),await output(it,S.fmt));if(it.st||it.need)return msg('這張還在處理，要怎麼下載？',null,15000,[['等處理完',()=>{saveQ=it;msg('處理完會跳出下載按鈕',null,3000)}],['照現在的樣子',go]]);go()};
