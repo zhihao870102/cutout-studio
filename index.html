@@ -32,7 +32,7 @@ header{display:flex;align-items:center;gap:8px;height:61px;padding:0 12px 0 24px
 #add{display:flex;align-items:center;gap:7px}.sp{flex:1}
 .seg{display:flex;padding:2px;border-radius:8px;background:var(--ground);border:1px solid var(--line);margin-left:6px}.seg button{border:0;min-height:28px;padding:0 16px;border-radius:6px;color:var(--dim);font-weight:500}@media(hover:hover){.seg button:hover{background:none;color:var(--ink)}}.seg [aria-pressed=true]{background:var(--raise);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .ig{display:flex;gap:2px;align-items:center}.vr{width:1px;height:20px;background:var(--line);margin:0 6px;flex:none}
-#tour{color:var(--ink);border-color:transparent}
+#tour,#fb{color:var(--ink);border-color:transparent}
 /* 主畫面 */
 main{flex:1;min-height:0;display:grid;grid-template-columns:72px minmax(0,1fr) 312px}
 .rail{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px;padding:10px 7px;overflow-y:auto;scrollbar-width:none}
@@ -145,7 +145,7 @@ button,label,summary,input,select{touch-action:manipulation}#ll .gr{touch-action
 /* ---------- 手機：圖片優先。上面一排、下面兩排，設定點了才從下面滑出來 ---------- */
 #foot,#shH,#shS,#dl,#rmB,.rail [data-p]{display:none}
 @media(max-width:760px){
-body{height:100dvh}.brand,#dkR,#tour,#info,#zo,#zi,#pct,#ckB,#mid,.ptabs,#hint,#optC,#dkT{display:none!important}
+body{height:100dvh}.brand,#dkR,#tour,#fb,#info,#zo,#zi,#pct,#ckB,#mid,.ptabs,#hint,#optC,#dkT{display:none!important}
 /* 上方 */
 header{height:52px;padding:0 10px;gap:4px}#add{padding:0 13px 0 11px;min-height:38px}header .ib{min-height:40px}#dl{display:block;min-height:38px;padding:0 16px;margin-left:4px}#tour2,#rmB{display:block}#pop{right:8px;top:56px}
 /* 畫面 */
@@ -186,11 +186,11 @@ body[data-sheet=save] .pane{flex:0 1 auto;padding-bottom:10px}.keep{display:flex
 <header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2b2a28"/><path d="M4 9a5 5 0 0 1 5-5h7v6H10v6H4zM10 16h6v6h-6zM4 22h6v6H9a5 5 0 0 1-5-5z" fill="#8b8883"/><path d="M16 4h7a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-7c4.6-3.4-1.6-7.6 1.4-12S13 8.4 16 4Z" fill="#9dbdb8"/></svg><h1>去背修圖</h1></div><button id="add" class="solid"><svg class="i" aria-hidden="true"><use href="#i-image-plus"/></svg><span>加入圖片</span></button><input id="file" type="file" accept="image/*" multiple hidden>
 <div id="tabs" class="seg" role="tablist" aria-label="主題"><button id="mCut" data-m="cut">去背</button><button id="mEdit" data-m="edit"><i>圖片</i>美化</button><button id="mFace" data-m="face"><i>人像</i>美容</button></div><span class="sp"></span>
 <div id="act" class="ig"><button id="undo" class="ib" aria-label="上一步" title="上一步（Ctrl+Z）"><svg class="i" aria-hidden="true"><use href="#i-undo-2"/></svg></button><button id="redo" class="ib" aria-label="下一步" title="下一步（Ctrl+Y）"><svg class="i" aria-hidden="true"><use href="#i-redo-2"/></svg></button></div>
-<button id="tour">教學</button><button id="setB" class="ib" aria-label="設定" title="設定"><svg class="i" aria-hidden="true"><use href="#i-settings-2"/></svg></button><button id="dl" class="main">下載</button></header>
+<button id="fb">意見</button><button id="tour">教學</button><button id="setB" class="ib" aria-label="設定" title="設定"><svg class="i" aria-hidden="true"><use href="#i-settings-2"/></svg></button><button id="dl" class="main">下載</button></header>
 <div id="pop" hidden><label class="r">外觀<select id="look"><option value="dark">深色</option><option value="light">淺色</option><option value="auto">跟隨系統</option></select></label>
 <label class="k"><input type="checkbox" id="auto2">把進度暫存在這台裝置，下次可接續</label>
 <label class="k" id="cpuL"><input type="checkbox" id="cpu">不使用顯示卡（結果破碎時再勾）</label>
-<button id="tour2">看教學</button><button id="orgB">還原成原圖（全部重來）</button><button id="rmB">移除目前這張</button>
+<button id="tour2">看教學</button><button id="fb2">給建議</button><button id="orgB">還原成原圖（全部重來）</button><button id="rmB">移除目前這張</button>
 <details id="keys"><summary>快速鍵</summary><dl><dt>去背</dt><dd>V 選取　L 描邊　W 點色　E 擦除　B 塗回</dd><dt>美化</dt><dd>K 裁切　J 消除　M 馬賽克　D 塗鴉　T 文字</dd><dt>美容</dt><dd>J 去瑕疵　F 推臉</dd><dt>畫面</dt><dd>空白鍵或 H 平移　C 對照　O 看原圖<br>Ctrl＋滾輪、Ctrl＋＋／－ 縮放　Ctrl＋0 看整張</dd><dt>筆刷</dt><dd>[ 變小　] 變大</dd><dt>圖層</dt><dd>Q 擺放　方向鍵微調　Ctrl＋D 複製　Delete 刪除<br>Shift＋點 多選　Ctrl＋A 全選　空白處拖曳 框選</dd><dt>其他</dt><dd>Ctrl＋Z 上一步　Ctrl＋Y 下一步<br>Ctrl＋C 複製成品　Ctrl＋V 貼上圖片　? 打開這份清單</dd></dl></details>
 <p id="note">圖片只在你的瀏覽器內處理，不會上傳。</p><p id="ver">更新日期 2026-12-29</p><p>辨識模型 ISNet（DIS）、MobileSAM、MediaPipe 臉部與手部定位、YOLOX（Apache-2.0）；MI-GAN（MIT）；ONNX Runtime Web、JSZip（MIT）；圖示 Lucide（ISC）。</p></div>
 <main>
@@ -2265,7 +2265,7 @@ const STEPM=[STEPS[0],STEPS[1],['#tools','這排是目前主題的工具，可�
 let stp=-1;function coach(i){stp=i;if(i<0||i>=steps().length){$('coach').hidden=true;stp=-1;$('tour').focus({preventScroll:true});return}if(i==0){setMode('cut');if(onC)show(vis()[0]||null);openS('')}if(steps()[i][0]=='#dock')openDock();popUI(false);$('coach').hidden=false;
   const r=document.querySelector(steps()[i][0]).getBoundingClientRect(),R=$('ring').style,T=$('tip'),W=innerWidth,H=innerHeight,p=5;R.left=r.left-p+'px';R.top=r.top-p+'px';R.width=r.width+p*2+'px';R.height=r.height+p*2+'px';
   T.children[0].textContent=(i+1)+' / '+steps().length;T.children[1].textContent=steps()[i][1];$('cchN').textContent=i==steps().length-1?'開始使用':'下一步';const t=T.getBoundingClientRect(),big=r.height>H*.5;let x=clamp(r.left+r.width/2-t.width/2,12,W-t.width-12),y=big?r.top+r.height/2-t.height/2:r.bottom+14+t.height<H?r.bottom+14:r.top-14-t.height;if(!big&&r.width<90&&r.height>150)x=r.right+14;T.style.left=clamp(x,12,W-t.width-12)+'px';T.style.top=clamp(y,12,H-t.height-12)+'px';$('cchN').focus()}
-$('tour').onclick=$('tour2').onclick=()=>coach(0);$('cchN').onclick=()=>coach(stp+1);$('cchX').onclick=()=>coach(-1);addEventListener('resize',()=>{if(stp>=0)coach(stp)});$('coach').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();coach(-1)}};
+$('tour').onclick=$('tour2').onclick=()=>coach(0);$('fb').onclick=$('fb2').onclick=()=>window.open('https://docs.google.com/forms/d/e/1FAIpQLSecltUGITFXW_ZcheBbu_VU2YDHO6s6JpTbBX0aJLRbt6pNXg/viewform?usp=pp_url&entry.1421999130=%E5%8E%BB%E8%83%8C%E4%BF%AE%E5%9C%96','_blank','noopener');$('cchN').onclick=()=>coach(stp+1);$('cchX').onclick=()=>coach(-1);addEventListener('resize',()=>{if(stp>=0)coach(stp)});$('coach').onkeydown=e=>{if(e.key=='Escape'){e.stopPropagation();coach(-1)}};
 /* ---------- 開場 ---------- */
 layout();ui();
 if(S.auto2)try{await restore();if(vis().length)show(vis()[0]);if(D.layers.length)pickL(selC()||D.layers[D.layers.length-1])}catch(e){console.warn(e)}
