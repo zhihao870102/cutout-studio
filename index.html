@@ -1368,8 +1368,8 @@ async function locate(it){
   const out=[],pass=async D=>{const K=[];for(const d of D.sort((a,b)=>b.v-a.v))if(!K.some(k=>over(k,d)>.35))K.push(d);
   for(const d of K.slice(0,12)){let r=Math.atan2(d.e[1][1]-d.e[0][1],d.e[1][0]-d.e[0][0]),p=null;for(const z of[1.5,1.8,2.1])if(p=await mesh(it.px,d.cx,d.cy,Math.max(d.w,d.h)*z,r))break;if(!p)continue;let f=faceOf(p);p=await mesh(it.px,(f.x0+f.x1)/2,(f.y0+f.y1)/2,Math.max(f.x1-f.x0,f.y1-f.y0)*1.42,f.r);if(p)f=faceOf(p);if(!out.some(o=>Math.hypot((o.x0+o.x1-f.x0-f.x1)/2,(o.y0+o.y1-f.y0-f.y1)/2)<o.w*.4))out.push(f)}};
   await pass(D1);
-  /* 還是沒有：臉很小或被手機擋住一部分時，再切更小塊找 */
-  if(!out.length){const D2=[],u=L*.26,mx=Math.max(1,Math.ceil((it.w-u)/(u*.6))+1),my=Math.max(1,Math.ceil((it.h-u)/(u*.6))+1);for(let j=0;j<my;j++)for(let i=0;i<mx;i++)D2.push(...(await seek(it.px,mx>1?(it.w-u)*i/(mx-1):(it.w-u)/2,my>1?(it.h-u)*j/(my-1):(it.h-u)/2,u)).filter(d=>d.v>.6));await pass(D2)}
+  /* 還是沒有，或找到的臉都偏小（多人合照，臉靠在一起容易漏）：再切更小塊找，重複的會自動略過 */
+  if(!out.length||Math.max(...out.map(f=>f.w))<L*.16){const D2=[],u=L*.26,mx=Math.max(1,Math.ceil((it.w-u)/(u*.6))+1),my=Math.max(1,Math.ceil((it.h-u)/(u*.6))+1);for(let j=0;j<my;j++)for(let i=0;i<mx;i++)D2.push(...(await seek(it.px,mx>1?(it.w-u)*i/(mx-1):(it.w-u)/2,my>1?(it.h-u)*j/(my-1):(it.h-u)/2,u)).filter(d=>d.v>.6));await pass(D2)}
   return out.sort((a,b)=>a.x0-b.x0)}
 let fSel=-1;
 async function findFaces(it,quiet){
