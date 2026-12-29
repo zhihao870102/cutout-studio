@@ -1,5 +1,5 @@
 // 背景執行緒：ISNet 去背（1024×1024 遮罩）與 MobileSAM 點選主體。兩個模型各自要用才載入。
-let ort, bytes, session, engine, enc, dec, fdet, fmesh, fill, cap = 65536;
+let ort, bytes, session, engine, enc, dec, fdet, fmesh, fill, whoS, cap = 65536;
 // ONNX Runtime 固定要求 4 GB 共享記憶體，iPhone 會拒絕（RangeError）；改成依裝置設上限，被拒就減半再試。
 {
   const M = WebAssembly.Memory;
@@ -71,6 +71,12 @@ onmessage = async ({ data: m }) => {
     } else if (m.type === 'face-mesh') {
       const r = await fmesh.run({ x: new ort.Tensor('float32', m.x, [1, 3, 192, 192]) });
       out = new Float32Array(1405); out.set(r.pts.data); out[1404] = r.flag.data[0];
+    } else if (m.type === 'who-init') {
+      whoS = await ort.InferenceSession.create(new Uint8Array(m.model), { executionProviders: ['wasm'] });
+      out = 'ok';
+    } else if (m.type === 'who') {
+      const r = await whoS.run({ [whoS.inputNames[0]]: new ort.Tensor('float32', m.x, [1, 3, 416, 416]) });
+      out = new Float32Array(r[whoS.outputNames[0]].data);
     } else if (m.type === 'fill-init') {
       fill = await ort.InferenceSession.create(new Uint8Array(m.model), { executionProviders: ['wasm'] });
       out = 'ok';

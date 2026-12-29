@@ -10,7 +10,7 @@
 - 圖層：電腦固定在右下角，手機按下方的「圖層」；點哪一層就編輯哪一層，可顯示、隱藏、排序
 - 可在電腦、iPad、手機的瀏覽器使用；第一次會下載約 40～80 MB 的辨識模型
 
-目前版本：v18（2026-12-29）
+目前版本：v19（2026-12-29）
 
 ## 使用的開放原始碼
 
@@ -20,6 +20,7 @@
 | MobileSAM，已量化為 int8 並多輸出候選遮罩 | Apache-2.0 |
 | MediaPipe Face Detection／Face Mesh，已轉成 ONNX | Apache-2.0 |
 | MI-GAN（Picsart AI Research），已壓縮權重 | MIT |
+| YOLOX-Nano（Megvii） | Apache-2.0 |
 | ONNX Runtime Web | MIT |
 | JSZip | MIT |
 | Lucide 圖示 | ISC |
