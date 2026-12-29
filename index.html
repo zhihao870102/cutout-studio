@@ -572,14 +572,14 @@ function solidify(it,mask,ob=it.ob){
 function asked(it){
   const ob=it.ob,L=ob?.L;if(!L||it!=cur||mode!='cut')return false;const K=L.filter(o=>o.keep&&o.a<.6&&o.n>200),R=L.filter(o=>!o.keep&&o.a>.06&&o.n>600);if(!K.length&&!R.length&&!ob.P)return false;
   const redo=(T,v)=>()=>{if(!items.includes(it))return;if(cur!=it)show(it);if(T==ob)ob.only=v;else for(const o of T)o.keep=v;it.so=null;const m=it.lv?.[Math.min(S.detail,it.lv.length)-1]?.mask;if(!m)return;change(it,all(it),solidify(it,m));it.autoV=it.ver};
-  if(ob.P){msg('旁邊還留著沒和主體連在一起的東西',null,20000,[['只留主體',redo(ob,true)],...(K.length?[['去掉分不清的',redo(K,false)]]:[])]);return true}
+  if(ob.P){msg('旁邊還留著沒和主體連在一起的東西',null,20000,[['只留主體',async()=>{await redo(ob,true)();setTimeout(gapAsk,80,it)}],...(K.length?[['去掉分不清的',redo(K,false)]]:[])]);return true}
   msg(K.length?'有些東西分不清是不是主體，先幫你留著':'有些東西分不清是不是主體，已經去掉',null,20000,[K.length?['去掉它們',redo(K,false)]:['留下它們',redo(R,true)]]);return true}
 const sealed=(it,m)=>{if(!S.guard)return m.slice();const q=solidify(it,m),z=it.ob?.gone;if(!it.so){if(it.ob)it.ob.gone=null;return q.slice()}/* 決定去掉的，不要又被「補回主體」補回來 */const g=guard(it,q,it.so);if(z){for(let i=0;i<z.length;i++)if(z[i]&&g[i]>q[i])g[i]=q[i];it.ob.gone=null}return g};
 const seal=async(it,m)=>{if(S.guard&&it.ob===undefined)it.ob=await settleOf(it,m).catch(e=>{if(stopped)throw e;console.warn(e);return null});if(S.guard)it.so??=await solidOf(it,solidify(it,m)).catch(e=>{if(stopped)throw e;console.warn(e);return null});return sealed(it,m)};
 const autoCut=it=>work(it,async()=>{const b=all(it),fresh=!it.lv||it.lvG!=S.guard;
   plan('全圖去背',{net:PASS[S.detail-1]-(fresh?(it.ai?1:0):PASS[Math.min(S.detail,it.lv.length)-1]),enc:S.guard&&!it.so&&!it.emb?1:0});
   if(fresh){it.ai??=await infer(it.src,0,0,it.w,it.h);let m=spread(it,it.ai,b);if(!LOW)m=await seal(it,m);it.lv=[{mask:m,cell:cell0(it)}];it.lvG=S.guard}
-  const m=await climb(it,it.lv,S.detail);msg('全圖去背 99%',.99);const f=await seal(it,m);await calm(it);change(it,b,f);it.autoV=it.ver;if(it.wantBk&&it==cur){const v=it.wantBk;it.wantBk=0;setTimeout(()=>it==cur&&setF('bk',v))}note();asked(it)||judge(it)},t=>{netBad=true;for(const i of items)if(i.need){i.need=false;i.st=''}if(mode=='cut'&&!arr())setTool('pick');msg('這台裝置跑不動全圖自動去背（'+t+'）。請直接點一下要留的東西，再按「去背這個主體」',null,12000)});
+  const m=await climb(it,it.lv,S.detail);msg('全圖去背 99%',.99);const f=await seal(it,m);await calm(it);change(it,b,f);it.autoV=it.ver;if(it.wantBk&&it==cur){const v=it.wantBk;it.wantBk=0;setTimeout(()=>it==cur&&setF('bk',v))}note();asked(it)||judge(it);gapAsk(it)},t=>{netBad=true;for(const i of items)if(i.need){i.need=false;i.st=''}if(mode=='cut'&&!arr())setTool('pick');msg('這台裝置跑不動全圖自動去背（'+t+'）。請直接點一下要留的東西，再按「去背這個主體」',null,12000)});
 /* ---------- 復原：遮罩一塊、像素一塊、一組設定、或整張的形狀；全部共用同一個時間順序 ---------- */
 let clock=0;const g2=c=>c.getContext('2d',{willReadFrequently:true});
 const vis=()=>items.filter(i=>!i.lay),used=()=>new Set(D.layers.map(l=>l.it).filter(Boolean));
@@ -965,6 +965,10 @@ function crumbs(it,o,n){const{w,h}=it,f=Math.max(1,Math.max(w,h)/1024),W=Math.ce
   box(t,W,H,6);const b=a.slice();minf(b,W,H,2);for(let i=0;i<b.length;i++)b[i]=255-b[i];minf(b,W,H,3);
   const{lab,C}=label(W,H,i=>b[i]<255&&a[i]),big=Math.max(1,...C.slice(1).map(c=>c.n)),hit=new Uint32Array(C.length);for(let i=0;i<a.length;i++)if(t[i]>0)hit[lab[i]]++;const bad=C.map((c,i)=>c&&c.n<big*.03&&hit[i]>c.n*.5);
   for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k++)if(o[k]){const i=at(x,y);if(t[i]>0&&b[i]==255||bad[lab[i]])o[k]=0}}
+const rePick=(it,old,sub,e)=>['退回重選',()=>{if(cur!=it||it.un.includes(e)&&it.un[it.un.length-1]!==e)return back();if(tool!='pick')setTool('pick');reset();if(it.un.includes(e))step('un');pk=old;pk.neg=sub;ui();draw()}];
+/* 花、葉子這類有很多細縫的，去背後縫裡常留著背景色：估計一下，留得多才提示 */
+function gapAsk(it,old){if(it!=cur||!$('msg').hidden&&$('msg').querySelector('button'))return false;let r=null;try{r=keyOut(it,true)}catch(e){console.warn(e)}if(!r?.ok||r.gone<.02)return false;const e=it.un[it.un.length-1];
+  msg('細縫裡還留著背景色',null,20000,[['清乾淨',async()=>{if(cur!=it)return;msg('清理細縫中…');await tick();await tick();try{const r=keyOut(it);if(cur==it&&r?.ok){change(it,all(it),r.m);msg('');msg('已清乾淨。不滿意就按「上一步」',null,6000,[['上一步',back]])}else msg('')}catch(e){console.warn(e);msg('');msg('這張清不了，可以改用「清縫隙與白邊」',null,4000)}}],...(old?[rePick(it,old,false,e)]:[])]);return true}
 async function pickApply(){
   if(busy){todo=pk;return msg('選取還在算，算完會自動去背',null,4000)}todo=null;const{k,sw,sh,sub}=pk,L=sub?pk.cut:pk.L,C=sub?new Float32Array(65536).fill(-20):pk.cut,it=cur,add=S.addBox&&!sub,old=pk;if(!L)return;busy=true;
   await work(it,async()=>{
@@ -981,7 +985,7 @@ async function pickApply(){
       if(zm||c){const l=zm?samp(zm,(x-R.x+.5)*kz-.5,(y-R.y+.5)*kz-.5,G):samp(L,u,v,G);o=255/(1+Math.exp(-2.5*(c?l-1:l)));if(c)o=Math.max(o,samp(c,(x-R.x+.5)*N/R.w-.5,(y-R.y+.5)*N/R.h-.5));o=Math.max(Math.min(o,samp(dil,u,v,G)),solid&&samp(ero,u,v,G)>250?255:0)}if(L.F&&o<250)o=Math.max(o,255/(1+Math.exp(-2.5*samp(L.F,u,v,G))));
       o*=1-1/(1+Math.exp(-2.5*samp(C,u,v,G)));o=o<6?0:o>249?255:o;const i=y*it.w+x;if(o>n[i])n[i]=o}
     let o=n;if(sub){o=it.mask.slice();for(let i=0;i<o.length;i++)if(n[i])o[i]=Math.min(o[i],255-n[i]);crumbs(it,o,n)}else if(S.guard)o=guard(it,n,{L,k});
-    await calm(it);change(it,all(it),o);if(it==cur){reset();pk.neg=sub;S.addBox=false;ui();draw();if($('msg').hidden||!$('msg').querySelector('button')){const e=it.un[it.un.length-1];msg(sub?'已去掉選取的部分':add?'已加回選取的部分':'只留下選取的部分，其他已去掉',null,9000,[['退回重選',()=>{if(cur!=it||it.un.includes(e)&&it.un[it.un.length-1]!==e)return back();if(tool!='pick')setTool('pick');reset();if(it.un.includes(e))step('un');pk=old;pk.neg=sub;ui();draw()}]])}}},null,()=>{if(cur==it){pk=old;pickApply()}});
+    await calm(it);change(it,all(it),o);if(it==cur){reset();pk.neg=sub;S.addBox=false;ui();draw();if(!sub&&gapAsk(it,old));else if($('msg').hidden||!$('msg').querySelector('button')){const e=it.un[it.un.length-1];msg(sub?'已去掉選取的部分':add?'已加回選取的部分':'只留下選取的部分，其他已去掉',null,9000,[rePick(it,old,sub,e)])}}},null,()=>{if(cur==it){pk=old;pickApply()}});
   free();
 }
 /* ---------- 描邊圈選 ---------- */
@@ -1105,7 +1109,7 @@ function note(){const d=S.detail,left=PASS[d-1]-(cur?.lv?PASS[Math.min(d,cur.lv.
 $('detail').oninput=()=>{S.detail=+$('detail').value;keep();note()};
 $('detail').onchange=()=>{const it=cur;if(!busy&&it?.lv?.length>=S.detail&&it.autoV==it.ver){change(it,all(it),sealed(it,it.lv[S.detail-1].mask));it.autoV=it.ver;note()}};
 $('fillIn').onclick=()=>{const it=cur;if(!it)return;const{n,c}=holes(it);c?change(it,all(it),n):msg('內部沒有洞可以補。缺口如果連到外面，請直接用筆刷塗回來',null,3500)};
-$('seam').onclick=()=>{const it=cur;if(!it)return;if(!isCut(it))return msg('這張還沒去背，請先去背',null,3000);const m=seam(it);m?(change(it,all(it),m),msg('已清理。毛髮或模糊的照片比較不適合，不滿意就按「上一步」',null,5000)):msg('沒有找到需要清的縫隙',null,3000)};
+$('seam').onclick=()=>{const it=cur;if(!it)return;if(!isCut(it))return msg('這張還沒去背，請先去背',null,3000);const r=keyOut(it),big=r?.ok&&r.gone>.012;if(big){change(it,all(it),r.m);return msg('已清掉花葉、細縫裡的背景。不滿意就按「上一步」',null,5000,[['上一步',back]])}const m=seam(it);m?(change(it,all(it),m),msg('已清理。毛髮或模糊的照片比較不適合，不滿意就按「上一步」',null,5000)):msg('沒有找到需要清的縫隙',null,3000)};
 $('stop').onclick=()=>{halt=true;$('stop').hidden=true;msg('這一次算完就停',null,3000)};
 $('touch').onclick=async()=>{const it=cur;if(busy)return msg('上一步還在處理，請稍候',null,2500);if(!it.mask.some(v=>v<128))return msg('這張還沒去背，請先去背再細修',null,3000);busy=true;const to=Math.max(2,S.detail);
   await work(it,async()=>{plan('細修邊緣',{net:PASS[to-1]-1});await calm(it);const m=(await climb(it,[{mask:it.mask.slice(),cell:cell0(it)}],to)).slice();await calm(it);change(it,all(it),m)},null,()=>$('touch').click());free()};
@@ -1527,6 +1531,57 @@ function handsOf(it,g){const B=it.bty,F=it.faces;for(const q of it.hands){let x=
 $('hd').onchange=async()=>{const it=cur,on=$('hd').checked;if(!it)return ui();if(on&&!it.hands){const H=await findHands(it);if(!H||it!=cur||!items.includes(it))return ui()}
   if(on&&!it.hands.length){msg('這張沒有找到手。手太小、太模糊或被遮住時會找不到',null,6000);return ui()}
   withI(it,()=>S.hd=on);if(on)msg('找到 '+it.hands.length+' 隻手，磨皮、美白、紅潤會一起調',null,4000);store(it);rerender();ui()};
+/* ---------- 背景平滑時的細縫：從周圍推算每個位置的背景色，花瓣、葉子之間像背景的地方去掉，被切短的尖端補回來 ----------
+   quick：只估計有多少沒清掉（縮小算），給提示用 */
+function keyOut(it,quick){
+  const{w,h}=it,m=it.mask;let bx0=w,by0=h,bx1=-1,by1=-1;for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k++)if(m[k]>127){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;by1=y}if(bx1<0)return null;
+  /* 只看主體附近 */
+  const LL=Math.max(bx1-bx0,by1-by0),pd=Math.ceil(LL*.12)+8,X0=Math.max(0,bx0-pd),Y0=Math.max(0,by0-pd),w1=Math.min(w,bx1+pd)-X0,h1=Math.min(h,by1+pd)-Y0,f=Math.max(1,Math.max(w1,h1)/(quick?620:1400)),W=Math.ceil(w1/f),H=Math.ceil(h1/f),n=W*H,L=LL/f;if(L<60)return null;
+  const c=mk(W,H),g=g2(c);g.imageSmoothingQuality='high';g.drawImage(it.src,X0,Y0,w1,h1,0,0,w1/f,h1/f);const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(n);let on=0;
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){a[i]=m[Math.min(h-1,Y0+(((y+.5)*f)|0))*w+Math.min(w-1,X0+(((x+.5)*f)|0))];if(a[i]>127)on++}
+  const F1=()=>new Float32Array(n),U1=()=>new Uint8Array(n),s=Math.max(2,Math.round(L*.012)),px=v=>Math.max(1,Math.round(v*L/800)),near4=(i,fn)=>{const x=i%W;return x&&fn(i-1)||x<W-1&&fn(i+1)||i>=W&&fn(i-W)||i<n-W&&fn(i+W)},erode=(q,r)=>{minf(q,W,H,r);return q},
+    dist=(R,G,b,o,i)=>Math.sqrt((3*(R-o[0][i])**2+4*(G-o[1][i])**2+2*(b-o[2][i])**2)/9);
+  /* 背景很平滑，用四分之一大小往外推就夠：近的優先，太遠才用大範圍的平均 */
+  const Q=4,WQ=Math.ceil(W/Q),HQ=Math.ceil(H/Q),nq=WQ*HQ,back0=(k,Rs)=>{const S=[0,1,2,3].map(()=>new Float32Array(nq)),oq=[0,1,2].map(()=>new Float32Array(nq)),gq=new Uint8Array(nq);
+    for(let y=0,i=0;y<H;y++){const j=(y/Q|0)*WQ;for(let x=0;x<W;x++,i++)if(k[i]){const z=j+(x/Q|0);S[3][z]++;S[0][z]+=d[i*4];S[1][z]+=d[i*4+1];S[2][z]+=d[i*4+2]}}
+    for(const R of Rs){const r=Math.max(1,Math.round(R/Q)),T=S.map(v=>{const q=v.slice();box(q,WQ,HQ,r);box(q,WQ,HQ,r);return q});let left=0;for(let i=0;i<nq;i++)if(!gq[i]){if(T[3][i]>.04*Q*Q){gq[i]=1;for(let j=0;j<3;j++)oq[j][i]=T[j][i]/T[3][i]}else left++}if(!left)break}
+    const o=[0,1,2].map(F1),D=F1().fill(255);for(let y=0,i=0;y<H;y++){const v=clamp((y+.5)/Q-.5,0,HQ-1),j=v|0,t=v-j,A=j*WQ,B=Math.min(HQ-1,j+1)*WQ;for(let x=0;x<W;x++,i++){const u=clamp((x+.5)/Q-.5,0,WQ-1),e=u|0,z=u-e,e1=Math.min(WQ-1,e+1);if(!gq[A+e]||!gq[B+e]||!gq[A+e1]||!gq[B+e1])continue;for(let c=0;c<3;c++){const M=oq[c];o[c][i]=(M[A+e]*(1-z)+M[A+e1]*z)*(1-t)+(M[B+e]*(1-z)+M[B+e1]*z)*t}D[i]=dist(d[i*4],d[i*4+1],d[i*4+2],o,i)}}return{o,D}};
+  const k0=U1(),RB=[s,s*3,s*8,s*24];for(let i=0;i<n;i++)k0[i]=a[i]<8?255:0;erode(k0,px(5));
+  /* 背景裡的雜物（文字、簽名、被切掉的花瓣尖）先剔除，再推算 */
+  const T0=back0(k0,[s*3,s*8,s*24]).D,kx=k0.slice();for(let i=0;i<n;i++)if(T0[i]>16)kx[i]=0;erode(kx,1);
+  /* 背景不夠平滑就不做：主體旁邊的背景，和推算出來的差多少 */
+  const by=F1();for(let i=0;i<n;i++)by[i]=a[i]>127?1:0;box(by,W,H,Math.round(L*.05));const E=[],T1=back0(kx,[s*3,s*8,s*24]).D;for(let i=0;i<n;i+=3)if(k0[i]&&by[i]>0)E.push(T1[i]);if(E.length<100)return null;E.sort((x,y)=>x-y);
+  const p50=E[E.length>>1],p70=E[E.length*.7|0];let lum=0,ln=0;for(let i=0;i<n;i+=3)if(kx[i]&&by[i]>0){lum+=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];ln++}/* 背景偏暗時，頭髮、黑衣服分不清楚，也不做 */if(p50>3.6||p70>7.5||lum<ln*95)return{ok:false,p50,p70};const t0=clamp(p50*1.6+5,8,11);
+  let B=back0(kx,RB),gap=null,fb=null,mx=null;const thin=Math.max(3,Math.round(L*.05)),out=F1();
+  for(let t=0;t<3;t++){const D=B.D;
+    /* 前景的代表色離背景多遠：越不像背景的越重 */
+    const S=[F1(),F1()],o=F1(),got=U1();for(let i=0;i<n;i++)if(a[i]>40&&D[i]>40){const v=(D[i]/100)**2;S[1][i]=v;S[0][i]=D[i]*v}for(const R of[2,5,s*2]){const T=S.map(v=>{const q=v.slice();box(q,W,H,R);box(q,W,H,R);return q});for(let i=0;i<n;i++)if(!got[i]&&T[1][i]>.03){got[i]=1;o[i]=T[0][i]/T[1][i]}}fb=o;
+    /* 旁邊兩三點內最不像背景的有多遠 */
+    const q=U1();for(let i=0;i<n;i++)q[i]=255-Math.min(255,a[i]>40?D[i]:0);erode(q,2);mx=q.map(v=>255-v);
+    const like=U1();for(let i=0;i<n;i++)if(a[i]>=8&&D[i]<Math.max(t0*1.3,mx[i]>70?Math.min(36,fb[i]*.23):0))like[i]=1;
+    const{lab,C}=label(W,H,i=>like[i]),N=C.length,ext=new Uint8Array(N),thick=new Uint8Array(N),sum=new Float64Array(N),big=new Float64Array(N),own=new Float64Array(N),cnt=new Int32Array(N),fbs=new Float64Array(N),e=U1();for(let i=0;i<n;i++)e[i]=like[i]?255:0;erode(e,thin);
+    /* 外圈（隔兩點）和背景的落差：真的縫會一下子跳開，亮點、頭髮、同色的東西是慢慢變的 */
+    const r2=F1(),L2=new Int32Array(n);for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const l=lab[i];if(l){fbs[l]+=fb[i];own[l]+=D[i];if(e[i])thick[l]=1;if(!ext[l]&&near4(i,j=>a[j]<40))ext[l]=1;for(const[u,v]of[[2,0],[-2,0],[0,2],[0,-2]]){const X=x+u,Y=y+v;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;if(lab[j]!=l&&a[j]>=40){sum[l]+=D[j];big[l]+=mx[j];cnt[l]++}}}}
+    const g0=U1();for(let i=0;i<n;i++){const l=lab[i];if(l&&!thick[l]&&cnt[l]&&ext[l]&&(big[l]/cnt[l]>46||big[l]/cnt[l]>32&&own[l]/C[l].n<t0))g0[i]=1;out[i]=g0[i]||a[i]<40?1:0}
+    /* 被包住的小洞：附近要有別的縫或外面，邊緣也要夠利；牙齒、眼白、反光不會符合 */
+    const ro=out.slice();box(ro,W,H,Math.max(3,Math.round(L*.045)));const so=new Float64Array(N);for(let i=0;i<n;i++)if(lab[i])so[lab[i]]+=ro[i];for(let i=0;i<n;i++){const l=lab[i];if(l&&!ext[l]&&!thick[l]&&cnt[l]&&C[l].n>=2){const v=sum[l]/cnt[l];if(big[l]/cnt[l]>54&&v>38&&v>fbs[l]/C[l].n*.5&&so[l]/C[l].n>.1)g0[i]=1}}
+    /* 縫裡孤立的雜點一起去掉；真的主體碎片和背景落差大，會留著 */
+    {const q=label(W,H,i=>a[i]>=8&&!g0[i]),M=q.C.length,h=new Float64Array(M);for(let i=0;i<n;i++)if(q.lab[i])h[q.lab[i]]+=D[i];for(let i=0;i<n;i++){const l=q.lab[i];if(l&&q.C[l].n<40&&h[l]/q.C[l].n<45)g0[i]=1}}
+    gap=g0;if(t<2){const k=kx.slice(),z=U1();for(let i=0;i<n;i++)z[i]=gap[i]&&D[i]<t0?255:0;for(let i=0;i<n;i++)if(z[i])k[i]=255;B=back0(k,RB)}}
+  let gone=0;for(let i=0;i<n;i++)if(gap[i])gone+=a[i]/255;if(quick)return{ok:true,gone:gone/on,p50,p70};
+  const D=B.D,shade=(R,G,b,i)=>{/* 單純變暗、色調沒變的是影子 */const r=R/Math.max(1,B.o[0][i]),q=G/Math.max(1,B.o[1][i]),z=b/Math.max(1,B.o[2][i]),v=(r+q+z)/3;return v>.5&&v<1.03&&Math.max(r,q,z)-Math.min(r,q,z)<.055},
+    alp=(R,G,b,i)=>{const K=clamp(fb[i]*.8,32,100),z=Math.max(t0*1.15,K*.24);return clamp((dist(R,G,b,B.o,i)-z)/(K-z),0,1)};
+  /* 補回尖端：主體外不遠、連著主體、又細又和旁邊主體同色的才補 */
+  const add=U1(),st=new Int32Array(n),dep=new Uint16Array(n),src=new Int32Array(n),DM=Math.max(4,Math.round(L*.05));let p=0;const bodyC=label(W,H,i=>a[i]>=128&&!gap[i]);for(let i=0;i<n;i++){const l=bodyC.lab[i];if(l&&bodyC.C[l].n>on*.01&&D[i]>40){dep[i]=1;src[i]=i;st[p++]=i}}
+  for(let z=0;z<p;z++){const i=st[z],x=i%W;if(dep[i]>DM)continue;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<n&&!dep[j]&&a[j]<128&&D[j]<255){const r=d[j*4],q=d[j*4+1],b=d[j*4+2],k=src[i]*4;if(alp(r,q,b,j)>.35&&!shade(r,q,b,j)&&Math.hypot(r-d[k],q-d[k+1],b-d[k+2])<120){dep[j]=dep[i]+1;src[j]=src[i];add[j]=1;st[p++]=j}}}
+  {const{lab,C}=label(W,H,i=>add[i]),e=U1(),bad=new Uint8Array(C.length);for(let i=0;i<n;i++)e[i]=add[i]?255:0;erode(e,Math.max(2,Math.round(L*.007)));for(let i=0;i<n;i++)if(e[i])bad[lab[i]]=1;for(let i=0;i<n;i++)if(add[i]&&bad[lab[i]])add[i]=0}
+  let back=0;const nr=F1(),na=F1();for(let i=0;i<n;i++){nr[i]=gap[i]||a[i]<40?255:0;na[i]=add[i]?255:0;back+=add[i]}box(nr,W,H,2);box(na,W,H,1);
+  /* 回到原尺寸，逐點算透明度；和背景落差不夠的邊緣不動 */
+  const S=g2(it.src).getImageData(X0,Y0,w1,h1).data,o=m.slice();let ch=0;
+  for(let y=0,k=0;y<h1;y++){const j=Math.min(H-1,(y/f)|0)*W;for(let x=0;x<w1;x++,k++){const i=j+Math.min(W-1,(x/f)|0);if(!(nr[i]>0||na[i]>0)||D[i]==255||!gap[i]&&!(na[i]>0)&&mx[i]<36&&nr[i]<90)continue;const u=(Y0+y)*w+X0+x,v=m[u];if(v<8&&!(na[i]>0))continue;const R=S[k*4],G=S[k*4+1],b=S[k*4+2],al=alp(R,G,b,i)*255;
+    let q=na[i]>0?Math.max(v<128?v:0,shade(R,G,b,i)?Math.min(v,al):al):gap[i]||v>=128?al:Math.min(v,al);q=q<10?0:q>246?255:q;if(q!=v){o[u]=q;if(Math.abs(q-v)>8)ch++}}}
+  {const lo=(x,y)=>x<0||y<0||x>=w||y>=h?0:o[y*w+x],R=Math.max(1,Math.round(f)),kill=[];for(let y=0,k=0;y<h1;y++){const j=Math.min(H-1,(y/f)|0)*W;for(let x=0;x<w1;x++,k++){const i=j+Math.min(W-1,(x/f)|0),X=X0+x,Yy=Y0+y,u=Yy*w+X,v=o[u];if(v<24||!(nr[i]>0)||D[i]==255)continue;const e=dist(S[k*4],S[k*4+1],S[k*4+2],B.o,i);if(e>Math.max(24,fb[i]*.5))continue;let t=0;for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)if((b||c)&&lo(X+c*R,Yy+b*R)<90)t++;if(t>=5)kill.push(u,0);else if(t>=3&&e<fb[i]*.4)kill.push(u,v*.45|0)}}for(let i=0;i<kill.length;i+=2)o[kill[i]]=kill[i+1]}
+  return{ok:true,m:o,gone:gone/on,back:back/on,ch,p50,p70,t0}}
 /* ---------- 圖片美化的工具：裁切、消除、馬賽克、塗鴉；人像的去瑕疵與推臉 ---------- */
 let crop=null;const PXT=['heal','spot','mosaic','draw'],BRUSH=['erase','keep','heal','spot','mosaic','push'];
 const frameC=()=>{const c=crop,a=c.a*Math.PI/180;return{a,cx:cur.w/2,cy:cur.h/2,cs:Math.cos(a),sn:Math.sin(a)}};
