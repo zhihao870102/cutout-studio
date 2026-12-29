@@ -151,7 +151,7 @@ header{height:52px;padding:0 10px;gap:4px}#add{padding:0 13px 0 11px;min-height:
 main{display:flex;flex-direction:column;position:relative}#left{flex:1;min-height:0}
 #film{order:-1;padding:5px 10px;border-top:0;border-bottom:1px solid var(--line)}body[data-many="0"] #film{display:none}#strip .t{width:54px;height:41px}#strip .ad{width:21px;height:21px;min-height:21px;right:1px;bottom:1px}
 #zoom{position:absolute;right:8px;bottom:8px;z-index:2;gap:0;padding:2px;border-radius:12px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line)}#zoom .ib{width:40px;min-height:38px;border-radius:9px;color:var(--ink)}#zoom .ib:disabled{display:none}#zoom [aria-pressed=true]{color:var(--ground)}
-#stage:has(#go:not([hidden]),#goC:not([hidden])) #zoom,#stage:has(#msg:not([hidden]),#prog:not([hidden])) #cmpL b{display:none}#cmpL b{bottom:auto;top:10px}#say{top:10px;left:10px;right:10px}#go{bottom:8px}
+#stage:has(#go:not([hidden]),#goC:not([hidden])) #zoom,#stage:has(#msg:not([hidden]),#prog:not([hidden])) #cmpL b{display:none}#cmpL b{bottom:auto;top:10px}#say{top:10px;left:10px;right:10px}#go{bottom:8px;gap:2px}#go button{padding:0 8px}#go .main{padding:0 12px}
 /* 目前工具的選項：沒有選項就不佔位置 */
 #bar{order:1;min-height:0;padding:4px 10px;border-bottom:0;border-top:1px solid var(--line)}#bar:not(:has(#opt>:not([hidden]))),#barV{display:none}#opt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}#opt>*{flex:none}#bar .r{flex:1 0 180px;width:auto!important}#opt button,#bar select{min-height:38px;height:38px}#bar .p,#pMore{padding:0 11px}#bar select{padding:0 26px 0 10px;background-position:right 9px center}#edge{width:106px!important}
 /* 工具列 */
@@ -190,7 +190,7 @@ body[data-sheet=save] .pane{flex:0 1 auto;padding-bottom:10px}.keep{display:flex
 <label class="k" id="cpuL"><input type="checkbox" id="cpu">不使用顯示卡（結果破碎時再勾）</label>
 <button id="tour2">看教學</button><button id="orgB">還原成原圖（全部重來）</button><button id="rmB">移除目前這張</button>
 <details id="keys"><summary>快速鍵</summary><dl><dt>去背</dt><dd>V 選取　L 描邊　W 點色　E 擦除　B 塗回</dd><dt>美化</dt><dd>K 裁切　J 消除　M 馬賽克　D 塗鴉　T 文字</dd><dt>美容</dt><dd>J 去瑕疵　F 推臉</dd><dt>畫面</dt><dd>空白鍵或 H 平移　C 對照　O 看原圖<br>Ctrl＋滾輪、Ctrl＋＋／－ 縮放　Ctrl＋0 看整張</dd><dt>筆刷</dt><dd>[ 變小　] 變大</dd><dt>圖層</dt><dd>Q 擺放　方向鍵微調　Ctrl＋D 複製　Delete 刪除<br>Shift＋點 多選　Ctrl＋A 全選　空白處拖曳 框選</dd><dt>其他</dt><dd>Ctrl＋Z 上一步　Ctrl＋Y 下一步<br>Ctrl＋C 複製成品　Ctrl＋V 貼上圖片　? 打開這份清單</dd></dl></details>
-<p id="note">圖片只在你的瀏覽器內處理，不會上傳。</p><p id="ver">版本 v20（2026-12-29）</p><p>辨識模型 ISNet（DIS）、MobileSAM、MediaPipe 臉部定位（Apache-2.0）；MI-GAN（MIT）；ONNX Runtime Web、JSZip（MIT）；圖示 Lucide（ISC）。</p></div>
+<p id="note">圖片只在你的瀏覽器內處理，不會上傳。</p><p id="ver">更新日期 2026-12-29</p><p>辨識模型 ISNet（DIS）、MobileSAM、MediaPipe 臉部與手部定位、YOLOX（Apache-2.0）；MI-GAN（MIT）；ONNX Runtime Web、JSZip（MIT）；圖示 Lucide（ISC）。</p></div>
 <main>
 <nav id="tools" class="rail" aria-label="工具"><button data-t="move" class="comp" title="擺放（Q）"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg><span>擺放</span></button><button data-t="pick" data-m="cut" title="選取（V）"><svg class="i" aria-hidden="true"><use href="#i-square-dashed-mouse-pointer"/></svg><span>選取</span></button><button data-t="lasso" data-m="cut" title="描邊（L）"><svg class="i" aria-hidden="true"><use href="#i-lasso"/></svg><span>描邊</span></button><button data-t="wand" data-m="cut" title="點色（W）"><svg class="i" aria-hidden="true"><use href="#i-pipette"/></svg><span>點色</span></button><button data-t="erase" data-m="cut" title="擦除（E）"><svg class="i" aria-hidden="true"><use href="#i-eraser"/></svg><span>擦除</span></button><button data-t="keep" data-m="cut" title="塗回（B）"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg><span>塗回</span></button><button data-t="crop" data-m="edit" title="裁切（K）"><svg class="i" aria-hidden="true"><use href="#i-crop"/></svg><span>裁切</span></button><button data-t="heal" data-m="edit" title="消除（J）"><svg class="i" aria-hidden="true"><use href="#i-bandage"/></svg><span>消除</span></button><button data-t="mosaic" data-m="edit" title="馬賽克（M）"><svg class="i" aria-hidden="true"><use href="#i-grid-3x3"/></svg><span>馬賽克</span></button><button data-t="draw" data-m="edit" title="塗鴉（D）"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span>塗鴉</span></button><button data-t="spot" data-m="face" title="去瑕疵（J）"><svg class="i" aria-hidden="true"><use href="#i-bandage"/></svg><span>去瑕疵</span></button><button data-t="push" data-m="face" title="推臉（F）"><svg class="i" aria-hidden="true"><use href="#i-hand-grab"/></svg><span>推臉</span></button><button id="cText" data-m="edit" title="加入文字（T）"><svg class="i" aria-hidden="true"><use href="#i-type"/></svg><span>文字</span></button><button data-t="pan" title="平移（H）"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg><span>平移</span></button><button data-p="cut"><svg class="i" aria-hidden="true"><use href="#i-wand-sparkles"/></svg><span>自動</span></button><button data-p="tone"><svg class="i" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>調色</span></button><button data-p="spec"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span>特效</span></button><button data-p="face"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg><span>美顏</span></button><button data-p="bg"><svg class="i" aria-hidden="true"><use href="#i-paint-bucket"/></svg><span>背景</span></button><button data-p="fx"><svg class="i" aria-hidden="true"><use href="#i-sticker"/></svg><span>外框陰影</span></button><button data-p="lay"><svg class="i" aria-hidden="true"><use href="#i-scaling"/></svg><span>調整</span></button><button data-p="lfx"><svg class="i" aria-hidden="true"><use href="#i-sticker"/></svg><span>外框陰影</span></button><button data-p="cv"><svg class="i" aria-hidden="true"><use href="#i-proportions"/></svg><span>畫布</span></button></nav><input id="cFile" type="file" accept="image/*" multiple hidden>
 <div id="left">
@@ -199,7 +199,7 @@ body[data-sheet=save] .pane{flex:0 1 auto;padding-bottom:10px}.keep{display:flex
 <div id="stage"><canvas id="view" tabindex="0" aria-label="畫布"></canvas>
 <p id="nEmpty" hidden>把圖片拖進來、貼上，或按「加入圖片」</p>
 <div id="cmpL" hidden><i></i><b>原圖</b><b>編輯後</b><button id="cmpH" role="slider" aria-label="前後對照的分隔線" aria-valuemin="0" aria-valuemax="100"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></button></div>
-<div id="go" hidden><button id="pSmall">選小</button><button id="pBig">選大</button><button id="pClear">清除</button><button id="pDo" class="main">去背這個主體</button><button id="pAdd">加到現有結果</button></div>
+<div id="go" hidden><button id="pBack">退一步</button><button id="pSmall">選小</button><button id="pBig">選大</button><button id="pClear">清除</button><button id="pDo" class="main">去背這個主體</button><button id="pAdd">加到現有結果</button></div>
 <div id="goC" hidden><button id="cpX">取消</button><button id="cpO" class="main">套用裁切</button></div>
 <div id="say"><div id="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="處理進度" hidden><b></b><button id="stop" hidden>停在目前的細緻度</button><button id="pgX" hidden>取消</button><i><u></u></i></div><div id="msg" role="status" hidden><b></b><span></span></div></div>
 <div class="sb" id="sbx" hidden><i></i></div><div class="sb" id="sby" hidden><i></i></div>
@@ -229,7 +229,7 @@ body[data-sheet=save] .pane{flex:0 1 auto;padding-bottom:10px}.keep{display:flex
 <div class="pane" data-pane="face"><section id="fcAsk"><button id="fcGo" class="big"><svg class="i" aria-hidden="true"><use href="#i-scan-face"/></svg>找出臉部</button><p class="sub" id="fcN">第一次會下載臉部定位模型。照片只在這台裝置上辨識，不會上傳。</p></section>
 <div id="fcAll"><section><h2 id="fcH">找到 1 張臉</h2><div class="chips txt" id="fcS"></div><div data-s="快速"><h2 style="margin-top:14px">快速套用</h2><div class="g four" id="fcP"><button data-v="soft">自然</button><button data-v="clear">清透</button><button data-v="fresh">元氣</button><button data-v="studio">上鏡</button></div></div></section>
 <details open data-s="去痘"><summary>去痘</summary><button id="zGo" class="big" style="margin-top:4px">自動去痘</button><div class="g three" id="zLv" role="group" aria-label="仔細程度" style="margin-top:10px"><button data-z="clear">明顯的</button><button data-z="mid">一般</button><button data-z="fine">仔細</button></div><label class="k"><input type="checkbox" id="zDk">痣和斑也去掉</label><button id="zOne" class="w100">自己點</button><p class="sub">自動會標出去掉的位置，不滿意就按「上一步」。漏掉的用「自己點」；補錯的在工具列選「塗回原樣」塗一下。</p></details>
-<details open data-s="皮膚"><summary>皮膚</summary><label class="r">磨皮<input type="range" id="bSm" min="0" max="100"><output></output></label><label class="r">美白<input type="range" id="bWh" min="0" max="100"><output></output></label><label class="r">紅潤<input type="range" id="bRu" min="0" max="100"><output></output></label><label class="r">去油光<input type="range" id="bOi" min="0" max="100"><output></output></label><label class="r">黑眼圈<input type="range" id="bDk" min="0" max="100"><output></output></label><label class="r">法令紋<input type="range" id="bNl" min="0" max="100"><output></output></label><label class="k"><input type="checkbox" id="nk">耳朵、脖子也一起調</label></details>
+<details open data-s="皮膚"><summary>皮膚</summary><label class="r">磨皮<input type="range" id="bSm" min="0" max="100"><output></output></label><label class="r">美白<input type="range" id="bWh" min="0" max="100"><output></output></label><label class="r">紅潤<input type="range" id="bRu" min="0" max="100"><output></output></label><label class="r">去油光<input type="range" id="bOi" min="0" max="100"><output></output></label><label class="r">黑眼圈<input type="range" id="bDk" min="0" max="100"><output></output></label><label class="r">法令紋<input type="range" id="bNl" min="0" max="100"><output></output></label><label class="k"><input type="checkbox" id="nk">耳朵、脖子也一起調</label><label class="k"><input type="checkbox" id="hd">手也一起調（磨皮、美白、紅潤）</label></details>
 <details data-s="五官"><summary>五官</summary><label class="r">亮眼<input type="range" id="bEy" min="0" max="100"><output></output></label><label class="r">大眼<input type="range" id="bBe" min="0" max="100"><output></output></label><label class="r">白牙<input type="range" id="bTe" min="0" max="100"><output></output></label><label class="r">窄鼻<input type="range" id="bNo" min="0" max="100"><output></output></label><label class="r">嘴型<input type="range" id="bMo" min="-100" max="100"><output></output></label></details>
 <details data-s="臉型"><summary>臉型</summary><label class="r">瘦臉<input type="range" id="bSl" min="0" max="100"><output></output></label><label class="r">下巴<input type="range" id="bCh" min="-100" max="100"><output></output></label><p class="sub">想自己推形狀，用工具列的「推臉」。</p></details>
 <details data-s="彩妝"><summary>彩妝</summary><label class="r">口紅<input type="range" id="bLp" min="0" max="100"><output></output></label><div class="chips" id="lpC"><button style="background:#b5625a" title="豆沙" aria-label="豆沙"></button><button style="background:#c2202d" title="正紅" aria-label="正紅"></button><button style="background:#e8614f" title="珊瑚" aria-label="珊瑚"></button><button style="background:#c23b63" title="玫瑰" aria-label="玫瑰"></button><button style="background:#d98880" title="裸粉" aria-label="裸粉"></button><button style="background:#8e2a4a" title="莓果" aria-label="莓果"></button></div><label class="r">腮紅<input type="range" id="bBl" min="0" max="100"><output></output></label><div class="chips" id="blC"><button style="background:#f0917a" title="蜜桃" aria-label="蜜桃"></button><button style="background:#ef8aa0" title="粉紅" aria-label="粉紅"></button><button style="background:#d9647e" title="玫瑰" aria-label="玫瑰"></button><button style="background:#eba06a" title="杏橘" aria-label="杏橘"></button></div><label class="r">眉毛<input type="range" id="bBr" min="0" max="100"><output></output></label></details>
@@ -270,6 +270,7 @@ let mt;const msg=(t,p,ms,act)=>{
 /* ---------- 模型 ---------- */
 const PARTS=[['model/isnet-int8-part0.bin',23e6],['model/isnet-int8-part1.bin',22695333],[LITE?'model/ort-lite.wasm':'model/ort.wasm',LITE?11210254:21872216]];
 const FACE=[['model/face-detect.bin',214248],['model/face-mesh.bin',1223444]];
+const HAND=[['model/hand-find.bin',1943403],['model/hand-mark.bin',1954344]];
 const WHO=[['model/find-person.bin',3659407]];
 const FILL=[['model/fill.bin',7278003]];
 const PICK=[['model/pick-encoder.bin',11240388],['model/pick-decoder.bin',4454646]];
@@ -290,6 +291,7 @@ const getWasm=async()=>(await grabFiles(PARTS.slice(2)))[0].buffer;
 const getNet=async()=>{const b=await grabFiles(PARTS.slice(0,2)),m=new Uint8Array(b[0].length+b[1].length);m.set(b[0]);m.set(b[1],b[0].length);return m.buffer};
 const getPick=async()=>{const b=await grabFiles(PICK);return{enc:b[0].buffer,dec:b[1].buffer}};
 const getFace=async()=>{const b=await grabFiles(FACE);return{det:b[0].buffer,mesh:b[1].buffer}};
+const getHand=async()=>{const b=await grabFiles(HAND);return{det:b[0].buffer,mark:b[1].buffer}};
 const getWho=async()=>(await grabFiles(WHO))[0].buffer;
 const getFill=async()=>(await grabFiles(FILL))[0].buffer;
 const getCode=async()=>(await(await fetch('worker.js')).text()).replace('__LIB__',new URL('lib/',location.href).href);
@@ -304,7 +306,7 @@ function progress(){
   msg(J.label+' '+Math.floor(p*100)+'%'+(left>=2?'（約剩 '+(left<90?left+' 秒':Math.round(left/60)+' 分鐘')+'）':''),p);
 }
 /* 每一步的等待上限（秒）；用逐秒累計，切到別的 App 時不會誤判 */
-const LIMIT={'pick-init':90,'net-init':120,'face-init':60,'face-det':60,'face-mesh':60,'fill-init':90,'who-init':60,who:60,fill:120,'pick-image':150,run:300},STUCK='辨識引擎沒有回應，請重新整理再試一次，或改用電腦';
+const LIMIT={'pick-init':90,'net-init':120,'face-init':60,'face-det':60,'face-mesh':60,'fill-init':90,'who-init':60,who:60,'hand-init':60,'hand-det':60,'hand-mark':60,fill:120,'pick-image':150,run:300},STUCK='辨識引擎沒有回應，請重新整理再試一次，或改用電腦';
 function ask(m,tr=[],w=worker){
   if(!w)return Promise.reject(Error(STOP));let sec=0;const id=++job,lim=LIMIT[m.type],tm=lim&&setInterval(()=>{if(++sec>lim&&wait.has(id))drop(STUCK)},1000);
   const key=J.on&&{run:'net','pick-image':'enc'}[m.type],t=performance.now();if(key)J.cur={key,t};
@@ -327,10 +329,11 @@ async function start(cap){
 }
 /* kind：net＝全圖去背，pick＝點選。手機記憶體小，一次只留一個 */
 async function need(kind){
-  if(has.has(kind))return;if(LOW&&has.size&&kind!='face'&&kind!='who')drop();
+  if(has.has(kind))return;if(LOW&&has.size&&kind!='face'&&kind!='who'&&kind!='hand')drop();
   if(!worker)await start(LOW?(kind=='net'?12288:8192):65536);
   if(kind=='pick'){const m=await getPick();msg('準備選取功能…');await ask({type:'pick-init',...m},[m.enc,m.dec])}
   else if(kind=='face'){const m=await getFace();msg('準備臉部定位…');await ask({type:'face-init',...m},[m.det,m.mesh])}
+  else if(kind=='hand'){const m=await getHand();msg('準備手的定位…');await ask({type:'hand-init',...m},[m.det,m.mark])}
   else if(kind=='who'){const m=await getWho();msg('準備認人功能…');await ask({type:'who-init',model:m},[m])}
   else if(kind=='fill'){const m=await getFill();msg('準備消除功能…');await ask({type:'fill-init',model:m},[m])}
   else{const model=await getNet();msg('準備模型…');const eng=await ask({type:'net-init',model,cpu:LITE||S.cpu||noGpu},[model]);
@@ -369,7 +372,7 @@ function spread(it,m,b,full){
 const items=[];let cur=null;
 /* ---------- 每張圖各自的設定：底色、外框、陰影、邊緣微調、美容範圍 ----------
    讀寫照舊用 S.bg、S.ol…，實際上存在該張圖的 dc 裡；重新開網頁不會帶到新圖 */
-const DK={bg:'',ol:false,ow:5,oc:'#ffffff',sh:'',sd:35,sb:8,sx:6,sa:325,sl:8,sc:0,shrink:0,soft:0,smooth:0,hard:0,clean:true,nk:false},DE=['shrink','soft','smooth','hard','clean'];let ctxI=null,gd=null;
+const DK={bg:'',ol:false,ow:5,oc:'#ffffff',sh:'',sd:35,sb:8,sx:6,sa:325,sl:8,sc:0,shrink:0,soft:0,smooth:0,hard:0,clean:true,nk:false,hd:false},DE=['shrink','soft','smooth','hard','clean'];let ctxI=null,gd=null;
 const withI=(it,fn)=>{const o=ctxI;ctxI=it;try{return fn()}finally{ctxI=o}};
 /* 連續拉同一條拉桿算一步 */
 function setDs(o,group){const it=ctxI||cur;if(!it)return;const old=it.dc,n={...DK,...old,...o};if(Object.keys(o).every(k=>(old||DK)[k]===o[k]))return;const t=Date.now(),g=group||Object.keys(o).join();
@@ -608,7 +611,7 @@ function step(from){
   if(!best)return;if(best=='C')return stepC(C,und?redoC:undoC);if(best[from][best[from].length-1].geo&&fixed(best))return;swapIt(best,from,und?'re':'un');if(onC&&best!=cur){const l=D.layers.find(l=>l.it==best);if(l)D.sel=l.id}ui();draw();
 }
 /* ---------- 形狀改變（裁切、旋轉、翻轉、邊框）：原圖、修過的圖、遮罩一起換 ---------- */
-const GK=['sub','org','px','mask','w','h','wf','faces','bty','blob','pxB','alpha','adj','fxp','dc'];
+const GK=['sub','org','px','mask','w','h','wf','faces','hands','bty','blob','pxB','alpha','adj','fxp','dc'];
 const snapG=it=>({...Object.fromEntries(GK.map(k=>[k,it[k]])),pos:D.layers.filter(l=>l.it==it).map(l=>[l.id,l.x,l.y])});
 function setG(it,{pos,...s}){Object.assign(it,s,{src:s.px,cut:mk(s.w,s.h),flat:null,mini:null,rt:null,emb:null,ai:null,lv:null,so:null,ob:undefined,cv:null,tone:false,nt:null});for(const[id,x,y]of pos||[]){const l=D.layers.find(l=>l.id==id);if(l){l.x=x;l.y=y}}cook(it);thumb(it);if(it==cur){reset();pend=null;crop=null;if(tool=='crop')cropStart();if(!onC)fit()}}
 /* M 設定變形；at 是新畫面中心對應到舊圖的位置，圖層才不會跳 */
@@ -624,8 +627,8 @@ function reshape(it,w,h,M,at,fill){
   const o=mk(w,h),g=o.getContext('2d',{willReadFrequently:true});if(fill){g.fillRect(0,0,w,h);M(g);g.clearRect(0,0,it.w,it.h)}else M(g);g.drawImage(mc,0,0);const d=g.getImageData(0,0,w,h).data,mask=new Uint8Array(w*h);for(let i=0;i<mask.length;i++)mask[i]=d[i*4+3];
   const pos=D.layers.filter(l=>l.it==it).map(l=>{const q=toW(l,at[0],at[1]);return[l.id,q.x,q.y]});
   /* 臉部位置跟著一起轉，不必重找；左右翻轉時五官編號會相反，才需要重找 */
-  const g1=mk(1,1).getContext('2d');M(g1);const t=g1.getTransform(),faces=F&&!wf&&t.a*t.d-t.b*t.c>0?F.map(f=>{const p=new Float32Array(936);for(let i=0;i<468;i++){const x=f.p[i*2],y=f.p[i*2+1];p[i*2]=x*t.a+y*t.c+t.e;p[i*2+1]=x*t.b+y*t.d+t.f}return faceOf(p)}):null;
-  setG(it,{sub:subMove(it.sub,it.w,it.h,w,h,M),org,px,mask,w,h,wf:null,faces,bty:it.bty,blob:null,pxB:null,alpha:it.alpha,pos});stale(it);if(it.bty&&!faces){it.faceQ=true;if(!busy)lateFaces()}
+  const g1=mk(1,1).getContext('2d');M(g1);const t=g1.getTransform(),faces=F&&!wf&&t.a*t.d-t.b*t.c>0?F.map(f=>{const p=new Float32Array(936);for(let i=0;i<468;i++){const x=f.p[i*2],y=f.p[i*2+1];p[i*2]=x*t.a+y*t.c+t.e;p[i*2+1]=x*t.b+y*t.d+t.f}return faceOf(p)}):null,hands=it.hands?.map(q=>{const p=new Float32Array(42);for(let i=0;i<21;i++){const x=q.p[i*2],y=q.p[i*2+1];p[i*2]=x*t.a+y*t.c+t.e;p[i*2+1]=x*t.b+y*t.d+t.f}return{p}});
+  setG(it,{sub:subMove(it.sub,it.w,it.h,w,h,M),org,px,mask,w,h,wf:null,faces,hands,bty:it.bty,blob:null,pxB:null,alpha:it.alpha,pos});stale(it);if(it.bty&&!faces){it.faceQ=true;if(!busy)lateFaces()}
 }
 /* ---------- 即時預覽：拖拉桿時用縮小的分身跑同一套流程，停手後才算原尺寸 ---------- */
 const cook=it=>{retouch(it);it.wm=warpMap(it);if(!it.wm)it.flat=null;it.tone=false;it.sy=it.bkm=it.glm=null;render(it,all(it))};
@@ -634,7 +637,7 @@ function miniOf(it){
   const S1=new Float32Array(w*h),C=new Uint16Array(w*h),X=new Uint16Array(it.w);for(let x=0;x<it.w;x++)X[x]=Math.min(w-1,x*w/it.w|0);for(let y=0,k=0;y<it.h;y++){const o=Math.min(h-1,y*h/it.h|0)*w;for(let x=0;x<it.w;x++,k++){const i=o+X[x];S1[i]+=it.mask[k];C[i]++}}
   const mask=new Uint8Array(w*h);for(let i=0;i<mask.length;i++)mask[i]=C[i]?S1[i]/C[i]:0;return it.mini={z,w,h,px:c,org:c,src:c,cut:mk(w,h),mask,isMini:true};
 }
-function preview(it,over){const m=miniOf(it);for(const k of['adj','bty','fxp','wf','dc'])m[k]=it[k];Object.assign(m,over);m.faces=it.faces?.map(f=>scaleF(f,m.z));cook(m);return m}
+function preview(it,over){const m=miniOf(it);for(const k of['adj','bty','fxp','wf','dc'])m[k]=it[k];Object.assign(m,over);m.faces=it.faces?.map(f=>scaleF(f,m.z));m.hands=it.hands?.map(q=>({p:q.p.map(v=>v*m.z)}));cook(m);return m}
 let ct;function flush(it){if(it?.tone){cook(it);thumb(it)}}
 function recolor(it){it.tone=true;preview(it);draw();clearTimeout(ct);ct=setTimeout(()=>{for(const i of items)flush(i);ui();draw()},280)}
 /* 一次調整＝一步復原：拖到放開才記。k：adj 調色、bty 美容、fxp 特效 */
@@ -750,7 +753,7 @@ const saving=new Map();
 function store(it){if(!S.auto2||it.demo&&!D.layers.some(l=>l.it==it))return;clearTimeout(st.get(it.id));const fin=()=>{if(saving.get(it.id)===go)saving.delete(it.id)},go=async()=>{clearTimeout(st.get(it.id));st.delete(it.id);if(!S.auto2||!items.includes(it))return fin();
   try{it.blob??=await blobOf(it.org);if(it.px!==it.org)it.pxB??=await blobOf(it.px);const mask=await pipe(it.mask,new CompressionStream('gzip'));if(!S.auto2||!items.includes(it))return fin();if(saving.has(it.id)&&saving.get(it.id)!==go)return;const sv=[it.blob,pxOf(it)];await tx('readwrite',o=>{o.delete('_l'+it.id);return o.put(recOf(it,mask))});it.svd=sv;it.bad=0;await storeUn(it);fin()}
   catch(e){console.warn(e);const n=performance.now();/* 頁面正在關或切走時寫入會被中斷，不算失敗；同一瞬間的幾次只算一次 */if(!gone&&!document.hidden&&!(n-it.badT<700)){it.bad=(it.bad||0)+1;it.badT=n}if(!(it.bad>=3))return setTimeout(store,900,it);fin();S.auto2=$('auto2').checked=false;keep();msg('這個瀏覽器無法暫存，已關閉暫存功能',null,4500)}};saving.set(it.id,go);st.set(it.id,setTimeout(go,350))}
-const recOf=(it,mask,raw)=>({id:it.id,name:it.name,blob:it.blob,px:it.px!==it.org?it.pxB:null,w:it.w,h:it.h,mask,raw:!!raw,adj:it.adj||null,fxp:it.fxp||null,bty:it.bty||null,wf:it.wf||null,faces:it.bty&&it.faces||null,dc:it.dc||null,from:it.from||null,sub:it.sub||null,lay:!!it.lay,demo:!!it.demo,vb:1});
+const recOf=(it,mask,raw)=>({id:it.id,name:it.name,blob:it.blob,px:it.px!==it.org?it.pxB:null,w:it.w,h:it.h,mask,raw:!!raw,adj:it.adj||null,fxp:it.fxp||null,bty:it.bty||null,wf:it.wf||null,faces:it.bty&&it.faces||null,hands:it.hands||null,dc:it.dc||null,from:it.from||null,sub:it.sub||null,lay:!!it.lay,demo:!!it.demo,vb:1});
 /* 圖檔已經存過的，離開時只寫這次的改動（_l），下次開啟再合併；這樣來得及寫完 */
 const pxOf=it=>it.px!==it.org?it.pxB:null,lateOf=it=>{const{blob,px,...r}=recOf(it,it.mask,1);return{id:'_l'+it.id,r,un:keepUn(it)}};
 /* 回傳 true 表示全部都已送出 */
@@ -774,7 +777,7 @@ const forget=id=>{clearTimeout(st.get(id));saving.delete(id);if(S.auto2)tx('read
 async function restore(){
   const l=await tx('readonly',o=>o.getAll()),late=new Set();
   for(const v of l.filter(v=>v.id.startsWith('_l'))){const m=l.find(q=>q.id==v.r.id);if(!m){tx('readwrite',o=>o.delete(v.id)).catch(()=>{});continue}Object.assign(m,v.r);late.add(m.id);const u=l.find(q=>q.id=='_u'+m.id);if(u)u.un=v.un;else l.push({id:'_u'+m.id,un:v.un})}
-  for(const v of l)if(v.id!='_comp'&&v.mask)try{const it=await addBlob(v.blob,v.name+'.x');if(!it)continue;if(it.w!=v.w||it.h!=v.h){items.splice(items.indexOf(it),1);continue}it.id=v.id;it.mask=v.raw?v.mask:new Uint8Array(await pipe(v.mask,new DecompressionStream('gzip')));for(const k of['adj','fxp','bty','wf','faces','dc','from','sub'])it[k]=v[k]||undefined;it.lay=!!v.lay;it.demo=!!v.demo;it.blob=v.blob;it.svd=[v.blob,v.px||null];if(late.has(v.id))setTimeout(store,1500,it);
+  for(const v of l)if(v.id!='_comp'&&v.mask)try{const it=await addBlob(v.blob,v.name+'.x');if(!it)continue;if(it.w!=v.w||it.h!=v.h){items.splice(items.indexOf(it),1);continue}it.id=v.id;it.mask=v.raw?v.mask:new Uint8Array(await pipe(v.mask,new DecompressionStream('gzip')));for(const k of['adj','fxp','bty','wf','faces','hands','dc','from','sub'])it[k]=v[k]||undefined;it.lay=!!v.lay;it.demo=!!v.demo;it.blob=v.blob;it.svd=[v.blob,v.px||null];if(late.has(v.id))setTimeout(store,1500,it);
     if(v.px){const b=await createImageBitmap(v.px);it.px=mk(it.w,it.h);it.px.getContext('2d').drawImage(b,0,0);it.src=it.px;it.pxB=v.px;b.close()}cook(it)}catch(e){console.warn(e)}
   for(const v of l)if(v.id.startsWith('_u')){const it=items.find(i=>i.id==v.id.slice(2));if(it&&Array.isArray(v.un)){it.un=v.un;for(const e of it.un)clock=Math.max(clock,e.t||0)}}
   await loadC(l);clock++;
@@ -978,7 +981,7 @@ async function pickApply(){
       if(zm||c){const l=zm?samp(zm,(x-R.x+.5)*kz-.5,(y-R.y+.5)*kz-.5,G):samp(L,u,v,G);o=255/(1+Math.exp(-2.5*(c?l-1:l)));if(c)o=Math.max(o,samp(c,(x-R.x+.5)*N/R.w-.5,(y-R.y+.5)*N/R.h-.5));o=Math.max(Math.min(o,samp(dil,u,v,G)),solid&&samp(ero,u,v,G)>250?255:0)}if(L.F&&o<250)o=Math.max(o,255/(1+Math.exp(-2.5*samp(L.F,u,v,G))));
       o*=1-1/(1+Math.exp(-2.5*samp(C,u,v,G)));o=o<6?0:o>249?255:o;const i=y*it.w+x;if(o>n[i])n[i]=o}
     let o=n;if(sub){o=it.mask.slice();for(let i=0;i<o.length;i++)if(n[i])o[i]=Math.min(o[i],255-n[i]);crumbs(it,o,n)}else if(S.guard)o=guard(it,n,{L,k});
-    await calm(it);change(it,all(it),o);if(it==cur){reset();pk.neg=sub;S.addBox=false;ui();draw()}},null,()=>{if(cur==it){pk=old;pickApply()}});
+    await calm(it);change(it,all(it),o);if(it==cur){reset();pk.neg=sub;S.addBox=false;ui();draw();if($('msg').hidden||!$('msg').querySelector('button')){const e=it.un[it.un.length-1];msg(sub?'已去掉選取的部分':add?'已加回選取的部分':'只留下選取的部分，其他已去掉',null,9000,[['退回重選',()=>{if(cur!=it||it.un.includes(e)&&it.un[it.un.length-1]!==e)return back();if(tool!='pick')setTool('pick');reset();if(it.un.includes(e))step('un');pk=old;pk.neg=sub;ui();draw()}]])}}},null,()=>{if(cur==it){pk=old;pickApply()}});
   free();
 }
 /* ---------- 描邊圈選 ---------- */
@@ -992,7 +995,7 @@ function back(){
   if(drag)return;
   if(tool=='pick'&&pk.pts.length){if(busy)return msg('還在處理，請稍候',null,1500);pk.fut.push([pk.pts.pop(),pk.L,pk.cut]);[pk.L,pk.cut]=pk.hist.pop()||[null,null];tintSel(pk);if(!pk.pts.length)pk.sub=false;ui();draw()}
   else if(tool=='lasso'&&poly.length){const n=marks.pop()||0;lost.push(poly.slice(n));poly.length=n;ui();draw()}
-  else step('un');
+  else{if(/退回重選/.test($('msg').textContent))$('msg').hidden=true;step('un')}
 }
 function forth(){
   if(drag)return;
@@ -1000,7 +1003,7 @@ function forth(){
   else if(tool=='lasso'&&lost.length){marks.push(poly.length);poly.push(...lost.pop());ui();draw()}
   else if(!pk.pts.length&&!poly.length)step('re');
 }
-$('pIn').onclick=()=>{pk.neg=false;ui()};$('pOut').onclick=()=>{pk.neg=true;ui()};$('pClear').onclick=()=>{if(busy)return;const n=pk.neg;reset();pk.neg=n;ui();draw()};$('pDo').onclick=()=>tool=='pick'?pickApply():lassoDone();$('pAdd').onclick=()=>{S.addBox=true;pickApply()};$('pMore').onclick=()=>{S.addBox=!S.addBox;ui();draw();if(S.addBox)msg('淡色的是已經去掉的部分，點一下要加回來的主體',null,4000)};
+$('pBack').onclick=back;$('pIn').onclick=()=>{pk.neg=false;ui()};$('pOut').onclick=()=>{pk.neg=true;ui()};$('pClear').onclick=()=>{if(busy)return;const n=pk.neg;reset();pk.neg=n;ui();draw()};$('pDo').onclick=()=>tool=='pick'?pickApply():lassoDone();$('pAdd').onclick=()=>{S.addBox=true;pickApply()};$('pMore').onclick=()=>{S.addBox=!S.addBox;ui();draw();if(S.addBox)msg('淡色的是已經去掉的部分，點一下要加回來的主體',null,4000)};
 /* ---------- 筆刷、框選、點色 ---------- */
 const cdist=(d,k,R,G,B)=>{const a=d[k*4]-R,b=d[k*4+1]-G,c=d[k*4+2]-B;return Math.sqrt((a*a*2+b*b*4+c*c*3)/9)};
 let hits=[0,0];
@@ -1380,7 +1383,7 @@ function shapeOps(f,b){
 const SKIN=['sm','wh','ru','oi','dk','nl','ey','te','lp','bl','br'],LIPC=['#b5625a','#c2202d','#e8614f','#c23b63','#d98880','#8e2a4a'],BLUC=['#f0917a','#ef8aa0','#d9647e','#eba06a'],hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function retouch(it){
   const B=it.bty,F=it.faces;if(!F||!B||!B.f.some((p,i)=>p&&F[i]&&SKIN.some(k=>p[k]))){it.src=it.px;it.rt=null;return}
-  const c=it.rt&&it.rt.width==it.w&&it.rt.height==it.h?it.rt:it.rt=mk(it.w,it.h),g=g2(c);g.globalCompositeOperation='copy';g.drawImage(it.px,0,0);g.globalCompositeOperation='source-over';F.forEach((f,i)=>{const p=B.f[i];if(p&&SKIN.some(k=>p[k]))face1(it,g,f,p)});it.src=c}
+  const c=it.rt&&it.rt.width==it.w&&it.rt.height==it.h?it.rt:it.rt=mk(it.w,it.h),g=g2(c);g.globalCompositeOperation='copy';g.drawImage(it.px,0,0);g.globalCompositeOperation='source-over';F.forEach((f,i)=>{const p=B.f[i];if(p&&SKIN.some(k=>p[k]))face1(it,g,f,p)});if(it.dc?.hd&&it.hands?.length)handsOf(it,g);it.src=c}
 function face1(it,g,f,p){
   const fw=f.w,X0=clamp(Math.floor(f.x0-fw*.6),0,it.w-1),Y0=clamp(Math.floor(f.y0-fw*.55),0,it.h-1),w=clamp(Math.ceil(f.x1+fw*.6),1,it.w)-X0,h=clamp(Math.ceil(f.y1+fw*1.1),1,it.h)-Y0;if(w<8||h<8)return;
   const im=g.getImageData(X0,Y0,w,h),d=im.data,q=Math.min(1,(p.map||340)/fw),W=Math.max(2,Math.ceil(w*q)),H=Math.max(2,Math.ceil(h*q)),n=W*H,F1=()=>new Float32Array(n),kx=W/w,ky=H/h,P=i=>[(f.p[i*2]-X0)*kx,(f.p[i*2+1]-Y0)*ky],u=fw*q;
@@ -1454,7 +1457,7 @@ const bOf=()=>{const B=cur?.bty;return B?.f[fSel<0?0:fSel]||{}};
 function setB(m,live,whole){const it=cur;if(!it?.faces?.length)return;const f=it.faces.map((_,i)=>{const o=fSel<0||fSel==i?{...(whole?{}:it.bty?.f[i]),...m}:{...it.bty?.f[i]};for(const k in o)if(!o[k])delete o[k];return o});setP('bty',f.some(o=>Object.values(BID).some(k=>o[k]))?{f}:undefined,live)}
 for(const[i,k]of Object.entries(BID)){const e=$(i);e.oninput=()=>setB({[k]:+e.value},true);e.onchange=endP}
 for(const[i,k]of[['lpC','lpc'],['blC','blc']])[...$(i).children].forEach((b,j)=>b.onclick=()=>setB({[k]:j||undefined,...(bOf()[k=='lpc'?'lp':'bl']?{}:{[k=='lpc'?'lp':'bl']:40})}));
-$('fcGo').onclick=()=>cur&&findFaces(cur);$('fcP').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v)setB(BSET[v],false,true)};$('bReset').onclick=()=>{if(!cur?.bty)return;setB({},false,true);if(!cur.bty&&S.nk){S.nk=false;ui()}};
+$('fcGo').onclick=()=>cur&&findFaces(cur);$('fcP').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v)setB(BSET[v],false,true)};$('bReset').onclick=()=>{if(!cur?.bty)return;setB({},false,true);if(!cur.bty&&(S.nk||S.hd)){setDs({nk:false,hd:false});ui()}};
 holdB('bHold','bty',()=>!!cur?.bty);
 function faceUI(){
   const F=cur?.faces,has=!!F?.length;$('fcAsk').hidden=has;$('fcAll').hidden=!has;$('fcGo').disabled=!cur||busy;$('fcN').textContent=F&&!has?'這張沒有找到臉。臉太小、太側面或被遮住時會找不到，可以先裁切放大再試。工具列的「去瑕疵」和「推臉」不受影響。':'照片只在這台裝置上辨識，不會上傳。第一次使用會先下載定位模型。';$('fcGo').lastChild.textContent=F&&!has?'再找一次':'找出臉部';if(!has)return;
@@ -1463,6 +1466,67 @@ function faceUI(){
   for(const[i,k,m]of[['lpC','lpc','lp'],['blC','blc','bl']])[...$(i).children].forEach((x,j)=>x.setAttribute('aria-pressed',!!b[m]&&j==(b[k]||0)));$('bReset').disabled=$('bHold').disabled=!cur.bty;$('bReset').textContent=F.length>1&&fSel>=0?'還原第 '+(fSel+1)+' 張臉':'全部還原';
   const same=o=>{const k=Object.keys(o),q=Object.keys(b);return k.length==q.length&&k.every(x=>o[x]===b[x])};for(const x of $('fcP').children)x.setAttribute('aria-pressed',same(BSET[x.dataset.v]));
   if(fSel<0&&F.length>1)for(const[i,k]of Object.entries(BID))if(F.some((_,j)=>(cur.bty?.f[j]?.[k]||0)!=(b[k]||0)))$(i).nextElementSibling.textContent='不一'}
+/* ---------- 手：MediaPipe 的手掌偵測與 21 個關節點（轉成 ONNX 在本機執行）。勾了「手也一起調」才下載 ---------- */
+const HANC=(()=>{const a=[];for(const[n,k]of[[24,2],[12,6]])for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(let i=0;i<k;i++)a.push((x+.5)/n,(y+.5)/n);return a})(),FING=[[0,1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]],PALM=[0,1,2,5,9,13,17];
+async function seekH(src,x,y,s){
+  const c=mk(192,192),g=g2(c);g.imageSmoothingQuality='high';g.drawImage(src,x,y,s,s,0,0,192,192);const o=await ask({type:'hand-det',x:chw(c)}),out=[];
+  for(let i=0;i<2016;i++){const v=1/(1+Math.exp(-clamp(o[2016*18+i],-60,60)));if(v<.5)continue;const q=i*18,ax=HANC[i*2],ay=HANC[i*2+1],K=k=>[x+(o[q+k]/192+ax)*s,y+(o[q+k+1]/192+ay)*s],[X,Y]=K(0);out.push({v,x:X,y:Y,s:Math.max(o[q+2],o[q+3])/192*s,a:K(4),b:K(8)})}
+  return out}
+async function markH(src,cx,cy,s,r){
+  const c=mk(224,224),g=g2(c);g.imageSmoothingQuality='high';g.translate(112,112);g.scale(224/s,224/s);g.rotate(-r);g.translate(-cx,-cy);g.drawImage(src,0,0);const o=await ask({type:'hand-mark',x:chw(c)});
+  const p=new Float32Array(42),C=Math.cos(r)*s/224,S1=Math.sin(r)*s/224;for(let i=0;i<21;i++){const x=o[i*3]-112,y=o[i*3+1]-112;p[i*2]=cx+x*C-y*S1;p[i*2+1]=cy+x*S1+y*C}return{p,f:o[63]}}
+const spanH=p=>{const d=(a,b)=>Math.hypot(p[a*2]-p[b*2],p[a*2+1]-p[b*2+1]);return Math.max(d(0,9),d(0,5)*.95,d(0,17),d(5,17)*1.15)};
+/* 先看整張，再切塊；小塊只看有人的地方。每隻手定位兩次，模型沒把握的不算 */
+async function locateH(it){
+  const L=Math.max(it.w,it.h),D=await seekH(it.px,(it.w-L)/2,(it.h-L)/2,L),B=(it.faces||[]).map(f=>[f.x0-f.w*3,f.y0-f.w*1.5,f.x1+f.w*3,f.y1+f.w*6]);
+  for(const k of[.5,.3]){const t=L*k,nx=it.w>t?Math.ceil((it.w-t)/(t*.65))+1:1,ny=it.h>t?Math.ceil((it.h-t)/(t*.65))+1:1;
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=nx>1?(it.w-t)*i/(nx-1):(it.w-t)/2,y=ny>1?(it.h-t)*j/(ny-1):(it.h-t)/2;if(k<.4&&B.length&&!B.some(b=>x<b[2]&&x+t>b[0]&&y<b[3]&&y+t>b[1]))continue;D.push(...await seekH(it.px,x,y,t))}}
+  const K=[],out=[];for(const d of D.sort((a,b)=>b.v-a.v))if(!K.some(k=>Math.hypot(d.x-k.x,d.y-k.y)<Math.max(d.s,k.s)*.5))K.push(d);
+  for(const d of K.slice(0,16)){const r=Math.atan2(d.b[1]-d.a[1],d.b[0]-d.a[0])+Math.PI/2;let m=await markH(it.px,d.x+Math.sin(r)*d.s*.5,d.y-Math.cos(r)*d.s*.5,d.s*2.6,r);if(m.f<.3)continue;
+    const p=m.p,r2=Math.atan2(p[19]-p[1],p[18]-p[0])+Math.PI/2,C=Math.cos(r2),S1=Math.sin(r2);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<21;i++){const x=p[i*2]*C+p[i*2+1]*S1,y=-p[i*2]*S1+p[i*2+1]*C;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    const mx=(x0+x1)/2,my=(y0+y1)/2,m2=await markH(it.px,mx*C-my*S1,mx*S1+my*C,Math.max(x1-x0,y1-y0)*1.9,r2);if(m2.f>m.f||m2.f>.8)m=m2;if(m.f<.8)continue;
+    const c=mid(m.p),s=spanH(m.p);if(!out.some(o=>{const e=mid(o.p);return Math.hypot(c[0]-e[0],c[1]-e[1])<Math.min(s,spanH(o.p))*.45}))out.push({p:m.p})}
+  return out;function mid(p){let a=0,b=0;for(const i of PALM){a+=p[i*2];b+=p[i*2+1]}return[a/PALM.length,b/PALM.length]}}
+async function findHands(it){
+  if(it.hands)return it.hands;if(busy){msg('上一步還在處理，請稍候再按一次',null,3000);return null}busy=true;let ok=false;ui();
+  await work(it,async()=>{await prep('hand');msg('尋找手…');it.hands=await locateH(it);ok=true},t=>msg('手的定位沒有成功（'+t+'）',null,7000),null);free();return ok?it.hands:null}
+/* 一隻手：關節畫出範圍，再沿皮膚長到指縫和露出的前臂；袖子、手上拿的東西顏色不同就停 */
+function hand1(it,g,q,p,F){
+  const A=i=>[q.p[i*2],q.p[i*2+1]],s=spanH(q.p),[wx,wy]=A(0),[mx,my]=A(9),l=Math.hypot(wx-mx,wy-my)||1,dx=(wx-mx)/l,dy=(wy-my)/l,ex=wx+dx*s*2.3,ey=wy+dy*s*2.3;if(s<8)return;
+  let x0=Math.min(ex,wx),x1=Math.max(ex,wx),y0=Math.min(ey,wy),y1=Math.max(ey,wy);for(let i=0;i<21;i++){const[x,y]=A(i);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const X0=clamp(Math.floor(x0-s*.75),0,it.w-1),Y0=clamp(Math.floor(y0-s*.75),0,it.h-1),w=clamp(Math.ceil(x1+s*.75),1,it.w)-X0,h=clamp(Math.ceil(y1+s*.75),1,it.h)-Y0;if(w<8||h<8)return;
+  /* 和臉用同樣的比例：手腕到中指根約是臉寬的 0.62 */
+  const fw=s*1.6,im=g.getImageData(X0,Y0,w,h),d=im.data,k=Math.min(1,300/fw),W=Math.max(2,Math.ceil(w*k)),H=Math.max(2,Math.ceil(h*k)),n=W*H,F1=()=>new Float32Array(n),kx=W/w,ky=H/h,P=i=>[(q.p[i*2]-X0)*kx,(q.p[i*2+1]-Y0)*ky],u=fw*k,z=s*k;
+  const sc=mk(W,H),sg=g2(sc);sg.imageSmoothingQuality='high';sg.drawImage(g.canvas,X0,Y0,w,h,0,0,W,H);const e=sg.getImageData(0,0,W,H).data,Y=F1();for(let i=0;i<n;i++)Y[i]=.299*e[i*4]+.587*e[i*4+1]+.114*e[i*4+2];
+  const paintM=fn=>{const c=mk(W,H),k=g2(c);k.lineJoin=k.lineCap='round';fn(k);const m=k.getImageData(0,0,W,H).data,o=F1();for(let i=0;i<n;i++)o[i]=m[i*4+3]/255;return o},line=(k,L,t)=>{k.beginPath();L.forEach((i,j)=>k[j?'lineTo':'moveTo'](...P(i)));k.lineWidth=t;k.stroke()},palm=k=>{k.beginPath();PALM.forEach((i,j)=>k[j?'lineTo':'moveTo'](...P(i)));k.closePath()};
+  const core=paintM(k=>{palm(k);k.fill();for(const L of FING)line(k,L,z*.1)}),E=[(ex-X0)*kx,(ey-Y0)*ky],[Wx,Wy]=P(0),zone=paintM(k=>{palm(k);k.fill();k.lineWidth=z*.5;k.stroke();for(const L of FING)line(k,L,z*.44);
+    k.beginPath();for(const[x,y,a]of[[Wx-dx*z*.2,Wy-dy*z*.2,.5],[E[0],E[1],.75]])k.lineTo(x-dy*z*a,y+dx*z*a);for(const[x,y,a]of[[E[0],E[1],.75],[Wx-dx*z*.2,Wy-dy*z*.2,.5]])k.lineTo(x+dy*z*a,y-dx*z*a);k.closePath();k.fill()});
+  const cb=[],cr=[],yy=[];for(let i=0;i<n;i+=2)if(core[i]>.5){yy.push(Y[i]);cb.push(e[i*4+2]-Y[i]);cr.push(e[i*4]-Y[i])}if(yy.length<20)return;const med=a=>a.sort((x,y)=>x-y)[a.length>>1],B0=med(cb),R0=med(cr),YS=Math.max(30,med(yy));
+  const T=Y.slice();box(T,W,H,1);const sharp=i=>{const x=i%W;if(x<1||x>W-2||i<W||i>=n-W)return true;return Math.abs(T[i+1]-T[i-1])+Math.abs(T[i+W]-T[i-W])>YS*.2},col=i=>{const a=(e[i*4+2]-Y[i]-B0)/1.1,b=e[i*4]-Y[i]-R0;return Math.exp(-(a*a+b*b)/420)},lit=i=>clamp((Y[i]/YS-.25)/.25,0,1);
+  const ok=new Uint8Array(n),st=[];for(let i=0;i<n;i++)if(core[i]>.5&&col(i)>.35&&lit(i)>.3){ok[i]=1;st.push(i)}
+  while(st.length){const i=st.pop(),x=i%W;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<n&&!ok[j]&&zone[j]>.5&&col(j)>.42&&lit(j)>.3&&!sharp(j)){ok[j]=1;st.push(j)}}
+  const m=F1(),nr=F1(),r1=Math.max(2,Math.round(z*.045));for(let i=0;i<n;i++)nr[i]=ok[i];box(nr,W,H,r1);box(nr,W,H,r1);for(let i=0;i<n;i++)if(!ok[i]&&nr[i]>.5&&zone[i]>.5&&col(i)>.22&&lit(i)>.15)ok[i]=1;
+  /* 往手肘的方向慢慢淡出；臉的範圍已經調過，不重複 */
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++)if(ok[i])m[i]=clamp((2.25-((x-Wx)*dx+(y-Wy)*dy)/z)/.7,0,1);const b1=Math.max(1,Math.round(z*.02));box(m,W,H,b1);box(m,W,H,b1);
+  const fo=paintM(k=>{for(const f of F){k.beginPath();OVAL.forEach((i,j)=>k[j?'lineTo':'moveTo']((f.p[i*2]-X0)*kx,(f.p[i*2+1]-Y0)*ky));k.closePath();k.fill()}});for(let i=0;i<n;i++)m[i]*=1-fo[i];
+  if(p.map)return{X0,Y0,W,H,m,kx,ky};
+  const r=Math.max(2,Math.round(u*.042)),eps=(9+(p.sm||0)*.2)**2,mI=Y.slice(),II=Y.map(v=>v*v),maps=[m];box(mI,W,H,r);box(II,W,H,r);for(let c=0;c<3;c++){const M=F1(),x=F1();for(let i=0;i<n;i++){M[i]=e[i*4+c];x[i]=M[i]*Y[i]}box(M,W,H,r);box(x,W,H,r);const A=F1(),B=F1();for(let i=0;i<n;i++){A[i]=(x[i]-M[i]*mI[i])/(II[i]-mI[i]*mI[i]+eps);B[i]=M[i]-A[i]*mI[i]}box(A,W,H,r);box(B,W,H,r);maps.push(A,B)}
+  const cR=F1(),cB=F1(),cw=F1(),r2=Math.max(2,Math.round(u*.08));for(let i=0;i<n;i++){const v=m[i]+1e-4;cw[i]=v;cR[i]=(e[i*4]-Y[i])*v;cB[i]=(e[i*4+2]-Y[i])*v}for(const M of[cw,cR,cB]){box(M,W,H,r2);box(M,W,H,r2)}for(let i=0;i<n;i++){cR[i]/=cw[i];cB[i]/=cw[i]}maps.push(cR,cB);
+  /* 暗處的手少提一點，才不會偏粉 */
+  const lift=Math.min(clamp((228-YS)*.55,12,38),YS*.26),sm=(p.sm||0)/100,wh=(p.wh||0)/100,ru=(p.ru||0)/100,N1=maps.length,row=maps.map(()=>new Float32Array(W+1)),V=new Float32Array(N1),c=[0,0,0],bs=[0,0,0];
+  for(let y=0,o=0;y<h;y++){const v=clamp((y+.5)*ky-.5,0,H-1),j=v|0,t=v-j,a=j*W,b=Math.min(H-1,j+1)*W;for(let q=0;q<N1;q++){const M=maps[q],R=row[q];for(let x=0;x<W;x++)R[x]=M[a+x]*(1-t)+M[b+x]*t;R[W]=R[W-1]}
+    for(let x=0;x<w;x++,o+=4){if(!d[o+3])continue;const X=clamp((x+.5)*kx-.5,0,W-1),i=X|0,f=X-i,s=row[0][i]*(1-f)+row[0][i+1]*f;if(s<.004)continue;for(let q=1;q<N1;q++)V[q]=row[q][i]*(1-f)+row[q][i+1]*f;
+      c[0]=d[o];c[1]=d[o+1];c[2]=d[o+2];const L=.299*c[0]+.587*c[1]+.114*c[2];
+      if(sm){const T=s*Math.min(1,sm*1.15);for(let k=0;k<3;k++){const b0=V[1+k*2]*L+V[2+k*2],q=c[k]-b0;c[k]=b0+q*(1-T)+clamp(q,-5,5)*T*.42}const l=.299*c[0]+.587*c[1]+.114*c[2],a=c[0]-l,b=c[2]-l,A=a+(V[7]-a)*T*.6,B=b+(V[8]-b)*T*.6;c[0]=l+A;c[2]=l+B;c[1]=(l-.299*c[0]-.114*c[2])/.587}
+      if(wh){const T=wh*s,l=clamp(.299*c[0]+.587*c[1]+.114*c[2],1,254),z=l/255,l2=l+lift*T*z**.7*(1-z)**.6/.41,q=(l2/l)**.35;c[0]=l2+(c[0]-l)*q*(1-.1*T);c[1]=l2+(c[1]-l)*q*(1-.1*T);c[2]=l2+(c[2]-l)*q*(1-.1*T)}
+      if(ru){const T=ru*s;c[0]+=6*T;c[1]-=2.6*T;c[2]+=.7*T}
+      d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2]}}
+  g.putImageData(im,X0,Y0)}
+/* 每隻手跟最近的那張臉用同一組設定 */
+function handsOf(it,g){const B=it.bty,F=it.faces;for(const q of it.hands){let x=0,y=0;for(const i of PALM){x+=q.p[i*2]/7;y+=q.p[i*2+1]/7}let b=-1,D=1e9;F.forEach((f,i)=>{const t=Math.hypot(x-(f.x0+f.x1)/2,y-(f.y1+f.w*1.3))/f.w;if(t<D){D=t;b=i}});const p=B.f[b];if(p&&(p.sm||p.wh||p.ru))hand1(it,g,q,p,F)}}
+$('hd').onchange=async()=>{const it=cur,on=$('hd').checked;if(!it)return ui();if(on&&!it.hands){const H=await findHands(it);if(!H||it!=cur||!items.includes(it))return ui()}
+  if(on&&!it.hands.length){msg('這張沒有找到手。手太小、太模糊或被遮住時會找不到',null,6000);return ui()}
+  withI(it,()=>S.hd=on);if(on)msg('找到 '+it.hands.length+' 隻手，磨皮、美白、紅潤會一起調',null,4000);store(it);rerender();ui()};
 /* ---------- 圖片美化的工具：裁切、消除、馬賽克、塗鴉；人像的去瑕疵與推臉 ---------- */
 let crop=null;const PXT=['heal','spot','mosaic','draw'],BRUSH=['erase','keep','heal','spot','mosaic','push'];
 const frameC=()=>{const c=crop,a=c.a*Math.PI/180;return{a,cx:cur.w/2,cy:cur.h/2,cs:Math.cos(a),sn:Math.sin(a)}};
@@ -1962,7 +2026,7 @@ function ui(){
   $('mzT').hidden=$('oMz').hidden=T!='mosaic';$('oWh').hidden=T!='heal';$('dwT').hidden=$('oDwC').hidden=T!='draw';$('puT').hidden=$('oPow').hidden=T!='push';$('spT').hidden=T!='spot';for(const i of['cpR','oCpA','cpL','cpQ','cpH','cpV'])$(i).hidden=!cr;$('goC').hidden=!cr;$('cpO').disabled=cr&&!cropOn();if(cr)$('cpA').nextElementSibling.textContent=(crop.a||0).toFixed(1)+'°';
   const tip=TIP[T];$('optC').hidden=!tip||br&&LOW;$('optC').textContent=A&&!selC()?'點畫布上的東西，或在圖層清單選一層':tip||'';
   const P=T=='pick'&&!!cur,LA=T=='lasso'&&poly.length>0,done=P&&isCut(cur),lp=pk.pts[pk.pts.length-1],go=P&&pk.pts.length>0||LA;$('go').hidden=!go;$('pIn').hidden=$('pOut').hidden=!P;$('pIn').setAttribute('aria-pressed',!pk.neg);$('pOut').setAttribute('aria-pressed',pk.neg);
-  $('pMore').hidden=!done||pk.sub;$('pMore').setAttribute('aria-pressed',S.addBox);$('pBig').hidden=$('pSmall').hidden=!P;$('pBig').disabled=busy||!(lp?.i<lp?.lv?.length-1);$('pSmall').disabled=busy||!(lp?.i>0);
+  $('pMore').hidden=!done||pk.sub;$('pMore').setAttribute('aria-pressed',S.addBox);$('pBack').disabled=P&&busy;$('pBig').hidden=$('pSmall').hidden=!P;$('pBig').disabled=busy||!(lp?.i<lp?.lv?.length-1);$('pSmall').disabled=busy||!(lp?.i>0);
   $('pDo').textContent=!P?'完成圈選':pk.sub?'去掉這一塊':!done?'去背這個主體':S.addBox?'加到現有結果':'只留這個';$('pDo').disabled=P?!pk.sel:poly.length<3;$('pAdd').hidden=!done||pk.sub||S.addBox;$('pAdd').disabled=!pk.sel;
   $('gOl').hidden=!S.ol;$('gSh').hidden=!S.sh;$('oDist').hidden=S.sh!='drop';$('oLen').hidden=$('oCon').hidden=S.sh!='floor';turn('dS',S.sa,S.sh);const O=outNow();$('out').value=O;$('gCu').hidden=O!='custom';$('gMg').hidden=$('gFi').hidden=O=='crop'||O=='orig';if(!$('gMg').hidden){$('gMg').hidden=S.fill;$('mg').value=mgNow(cur);$('mg').nextElementSibling.textContent=$('mg').value}
   $('undo').disabled=!(canStep('un')||pk.pts.length||poly.length);$('redo').disabled=!(pk.fut.length||lost.length||!pk.pts.length&&!poly.length&&canStep('re'));note();$('edgeR').hidden=!(S.shrink||S.smooth||S.soft||S.hard);for(const i of['auto','touch','seam','full','save','copy','share'])$(i).disabled=!cur;$('zip').disabled=!vis().length;$('cmp').disabled=onC||!cur;$('peek').disabled=!cur;
@@ -1971,7 +2035,7 @@ function ui(){
   decoUI();uiC();toneUI();faceUI();specUI();cmpPlace();infoUI();skin();manyUI();sheetUI();askKeep();
 }
 /* 底色、外框、陰影、邊緣微調都是每張各自的，換圖或復原後要跟著變 */
-function decoUI(){for(const i of['shrink','smooth','soft','hard','ow','sd','sb','sx','sa','sl','sc']){const e=$(i),v=S[i]*(i=='shrink'?-1:1);if(+e.value!=v)e.value=v;e.nextElementSibling.textContent=v}for(const i of['ol','clean','nk'])$(i).checked=S[i];$('sh').value=S.sh;$('oc').value=S.oc;for(const i of['bgAll','fxAll','edgeAll'])$(i).disabled=!cur}
+function decoUI(){for(const i of['shrink','smooth','soft','hard','ow','sd','sb','sx','sa','sl','sc']){const e=$(i),v=S[i]*(i=='shrink'?-1:1);if(+e.value!=v)e.value=v;e.nextElementSibling.textContent=v}for(const i of['ol','clean','nk','hd'])$(i).checked=S[i];$('sh').value=S.sh;$('oc').value=S.oc;for(const i of['bgAll','fxAll','edgeAll'])$(i).disabled=!cur}
 function specUI(){const f=cur?.fxp||{},off=!cur;for(const[i,k]of[['fBk','bk'],['fGl','gl'],['fVg','vg'],['fGr','gr']]){const e=$(i);e.disabled=off;if(!gest)e.value=f[k]||0;e.nextElementSibling.textContent=e.value}$('fxReset').disabled=!cur?.fxp;document.querySelectorAll('[data-fr]').forEach(b=>b.disabled=off);$('fBkN').textContent=cur&&!isCut(cur)?'這張還沒去背。先去背，才分得出主體和背景。':'主體保持清楚，只把後面的背景變模糊。'}
 function uiC(){
   listC();groupUI();if(!onC)return;const l=selC(),i=D.layers.indexOf(l),T=l?.kind=='text';
@@ -2050,7 +2114,7 @@ $('tools').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.da
 /* ---------- 每張各自的設定：套用到其他圖 ---------- */
 $('bgAll').onclick=()=>spreadDc(['bg'],'底色');$('fxAll').onclick=()=>spreadDc(FX,'外框和陰影');$('edgeAll').onclick=()=>spreadDc(DE,'邊緣設定');
 /* 整張還原：回到剛加入時的照片，一步可復原 */
-$('orgB').onclick=()=>{popUI(false);const it=cur;if(!it||fixed(it))return;flush(it);endP();const old=snapG(it),c=it.o0||it.org;reset();setG(it,{org:c,px:c,mask:new Uint8Array(c.width*c.height).fill(255),w:c.width,h:c.height,wf:null,faces:null,bty:undefined,adj:undefined,fxp:undefined,dc:undefined,blob:null,pxB:null,alpha:it.alpha});push(it,{geo:old});ui();draw();msg('已還原成剛加入時的照片',null,6000,[['復原',back]])};
+$('orgB').onclick=()=>{popUI(false);const it=cur;if(!it||fixed(it))return;flush(it);endP();const old=snapG(it),c=it.o0||it.org;reset();setG(it,{org:c,px:c,mask:new Uint8Array(c.width*c.height).fill(255),w:c.width,h:c.height,wf:null,faces:null,hands:null,bty:undefined,adj:undefined,fxp:undefined,dc:undefined,blob:null,pxB:null,alpha:it.alpha});push(it,{geo:old});ui();draw();msg('已還原成剛加入時的照片',null,6000,[['復原',back]])};
 /* 用手指上下捲動設定頁時，不要誤改手指底下的拉桿 */
 {let g=null;document.addEventListener('pointerdown',e=>{const t=e.target;g=e.pointerType!='mouse'&&t.type=='range'?{t,v:t.value}:null},true);
 document.addEventListener('pointercancel',()=>{if(!g)return;const{t,v}=g;g=null;setTimeout(()=>{if(t.value!=v){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));skin()}})},true)}
@@ -2139,7 +2203,7 @@ function infoUI(){const b=$('info');if(!cur){b.hidden=true;return}b.hidden=false
 /* 工具快速鍵 */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||typing(e.target)||!$('coach').hidden)return;const k=e.key.toLowerCase();if(k=='escape'&&(grayAt||litAt)){grayAt=litAt=false;$('msg').hidden=true;ui();return draw()}if(k=='escape'&&!$('pop').hidden)return popUI(false);if(e.key=='?'){popUI(true);$('keys').open=true;return}const t=k=='h'?'pan':k=='q'&&onC?'move':{cut:{v:'pick',l:'lasso',w:'wand',e:'erase',b:'keep'},edit:{k:'crop',j:'heal',m:'mosaic',d:'draw'},face:{j:'spot',f:'push'}}[mode][k];if(mode=='edit'&&k=='t'){e.preventDefault();addText()}else if(t){if(t=='pan'||t=='move'||cur)setTool(t)}else if(k=='c')$('cmp').click();else if(k=='o')$('peek').click()});
 /* 教學：按了才開始 */
-const STEPS=[['#add','從這裡加入圖片，可以一次選很多張。'+(LOW?'':'也可以直接拖進來，或按 Ctrl+V 貼上。')],['#stage','把要留的東西框起來，就會描出範圍，再按「去背這個主體」。只點一下也可以，這時下面會出現「選大」「選小」讓你調整。'],['#tools','想自己修：描邊圈選、點一個顏色去除，或用筆刷擦掉、塗回。'],['#cmp','前後對照：拖中間的線，左邊是原圖，右邊是編輯後。'],['#tabs','三個主題：去背、圖片美化（調色、裁切、消除、馬賽克）、人像美容（磨皮、大眼、瘦臉、彩妝）。同一張圖可以來回切換。'],['#tabC','每個主題的設定都在這裡，預設都是關的。'],['#dock','圖層：按 ＋ 疊上照片或文字。點哪一層就編輯哪一層，按眼睛可以顯示或隱藏。'],['#save','完成後下載。圖片全程只在你的裝置上處理，不會上傳。']];
+const STEPS=[['#add','從這裡加入圖片，可以一次選很多張。'+(LOW?'':'也可以直接拖進來，或按 Ctrl+V 貼上。')],['#stage','把要留的東西框起來，就會描出範圍，再按「去背這個主體」。只點一下也可以，這時下面會出現「選大」「選小」讓你調整，選錯就按「退一步」。'],['#tools','想自己修：描邊圈選、點一個顏色去除，或用筆刷擦掉、塗回。'],['#cmp','前後對照：拖中間的線，左邊是原圖，右邊是編輯後。'],['#tabs','三個主題：去背、圖片美化（調色、裁切、消除、馬賽克）、人像美容（磨皮、大眼、瘦臉、彩妝）。同一張圖可以來回切換。'],['#tabC','每個主題的設定都在這裡，預設都是關的。'],['#dock','圖層：按 ＋ 疊上照片或文字。點哪一層就編輯哪一層，按眼睛可以顯示或隱藏。'],['#save','完成後下載。圖片全程只在你的裝置上處理，不會上傳。']];
 const STEPM=[STEPS[0],STEPS[1],['#tools','這排是目前主題的工具，可以左右滑。「自動」「背景」這類設定會從下面滑出來，按「完成」就收起來。'],['#cmp',STEPS[3][1]],['#foot','下面這排切換主題：去背、美化（調色、裁切、消除）、美容（磨皮、大眼、瘦臉）。同一張圖可以來回切換。'],['#nLay','圖層：按 ＋ 疊上照片或文字。點哪一層就編輯哪一層，按眼睛可以顯示或隱藏。'],['#dl','完成後按這裡存檔。圖片全程只在你的裝置上處理，不會上傳。']],steps=()=>PH.matches?STEPM:STEPS;
 let stp=-1;function coach(i){stp=i;if(i<0||i>=steps().length){$('coach').hidden=true;stp=-1;$('tour').focus({preventScroll:true});return}if(i==0){setMode('cut');if(onC)show(vis()[0]||null);openS('')}if(steps()[i][0]=='#dock')openDock();popUI(false);$('coach').hidden=false;
   const r=document.querySelector(steps()[i][0]).getBoundingClientRect(),R=$('ring').style,T=$('tip'),W=innerWidth,H=innerHeight,p=5;R.left=r.left-p+'px';R.top=r.top-p+'px';R.width=r.width+p*2+'px';R.height=r.height+p*2+'px';

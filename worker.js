@@ -1,5 +1,5 @@
 // 背景執行緒：ISNet 去背（1024×1024 遮罩）與 MobileSAM 點選主體。兩個模型各自要用才載入。
-let ort, bytes, session, engine, enc, dec, fdet, fmesh, fill, whoS, cap = 65536;
+let ort, bytes, session, engine, enc, dec, fdet, fmesh, fill, whoS, hdet, hmark, cap = 65536;
 // ONNX Runtime 固定要求 4 GB 共享記憶體，iPhone 會拒絕（RangeError）；改成依裝置設上限，被拒就減半再試。
 {
   const M = WebAssembly.Memory;
@@ -71,6 +71,16 @@ onmessage = async ({ data: m }) => {
     } else if (m.type === 'face-mesh') {
       const r = await fmesh.run({ x: new ort.Tensor('float32', m.x, [1, 3, 192, 192]) });
       out = new Float32Array(1405); out.set(r.pts.data); out[1404] = r.flag.data[0];
+    } else if (m.type === 'hand-init') {
+      hdet = await ort.InferenceSession.create(new Uint8Array(m.det), { executionProviders: ['wasm'] });
+      hmark = await ort.InferenceSession.create(new Uint8Array(m.mark), { executionProviders: ['wasm'] });
+      out = 'ok';
+    } else if (m.type === 'hand-det') {
+      const r = await hdet.run({ x: new ort.Tensor('float32', m.x, [1, 3, 192, 192]) });
+      out = new Float32Array(2016 * 19); out.set(r.reg.data); out.set(r.cls.data, 2016 * 18);
+    } else if (m.type === 'hand-mark') {
+      const r = await hmark.run({ x: new ort.Tensor('float32', m.x, [1, 3, 224, 224]) });
+      out = new Float32Array(64); out.set(r.pts.data); out[63] = r.flag.data[0];
     } else if (m.type === 'who-init') {
       whoS = await ort.InferenceSession.create(new Uint8Array(m.model), { executionProviders: ['wasm'] });
       out = 'ok';
