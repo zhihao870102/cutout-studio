@@ -390,7 +390,7 @@ delete S.size;Object.defineProperty(S,'size',{get:()=>sizeOf(tool),set:v=>{S.sz=
 S.lm??={raw:'only',cut:'cut'};delete S.lmode;Object.defineProperty(S,'lmode',{get:()=>S.lm[cur&&isCut(cur)?'cut':'raw'],set:v=>{S.lm={...S.lm,[cur&&isCut(cur)?'cut':'raw']:v}},configurable:true});
 
 async function addBlob(blob,name,bad){
-  let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{bad?bad.push(name):msg('無法讀取「'+name+'」，請先轉成 JPG 或 PNG',null,6000);return}
+  let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{bad?bad.push(name):msg('無法讀取「'+name+'」：檔案可能損壞、不是圖片，或格式不支援（例如 HEIC）。請換一個檔案，或先轉成 JPG、PNG',null,6000);return}
   const k=Math.min(1,MAX/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),c=mk(w,h),g=c.getContext('2d');
   g.imageSmoothingQuality='high';g.drawImage(bm,0,0,w,h);bm.close();
   const ck=mk(48,48),cx=ck.getContext('2d');cx.drawImage(c,0,0,48,48);const alpha=cx.getImageData(0,0,48,48).data.some((v,i)=>i%4==3&&v<200);
@@ -403,7 +403,7 @@ async function addFiles(fs){
   if(split!=null)setSplit(null);
   let first;const n0=items.length,bad=[],auto=AUTO();for(const f of fs){if(!f.type.startsWith('image/')&&!/\.(jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(f.name||'')){bad.push(f.name||'檔案');continue}
     const it=await addBlob(f,f.name||'貼上的圖片',bad);if(it){if(auto){it.st='等待';it.need=true}first??=it;store(it)}}
-  const fail=bad.length?'有 '+bad.length+' 個檔案讀不到：'+bad.slice(0,3).join('、')+(bad.length>3?' 等':'')+'。請先轉成 JPG 或 PNG':'',big=items.slice(n0).some(i=>i.big)?'圖片較大，已縮到長邊 '+MAX+' px。':'';
+  const fail=bad.length?'有 '+bad.length+' 個檔案讀不到：'+bad.slice(0,3).join('、')+(bad.length>3?' 等':'')+'。檔案可能損壞、不是圖片，或格式不支援（例如 HEIC）。請換一個檔案，或先轉成 JPG、PNG':'',big=items.slice(n0).some(i=>i.big)?'圖片較大，已縮到長邊 '+MAX+' px。':'';
   if(!first)return fail&&msg(fail,null,9000);
   if(onC){const ls=items.slice(n0);for(const i of ls)i.lay=true;newC(()=>ls.map(i=>mkCut(i)));if(auto)pump();msg(fail||'已放到最上層。如果這張是背景，可以改放到最底下',null,9000,[['改當背景',()=>editC(()=>{const L=D.layers.filter(l=>ls.includes(l.it));for(const l of L){const it=l.it;it.need=false;if(it.st=='處理中')kill();it.st='';it.mask.fill(255);it.mini=null;cook(it);thumb(it);sizeTo(l,true);l.lock=true}strip();D.layers=[...L,...D.layers.filter(l=>!L.includes(l))]})],['另外打開',()=>{const p=undoC.pop();if(p)Object.assign(D,p);for(const i of ls){i.lay=false;store(i)}show(ls[0])}]])}
   else{show(first);if(auto)pump();if(fail)msg(fail,null,9000);else if(mode=='cut'&&!auto&&tool=='pick')msg(big+'點一下要留的東西，沒選完整就按「選大」',null,5000);else if(big)msg(big,null,4000)}
@@ -1996,7 +1996,7 @@ function menuL(v){$('lyM').hidden=!v;$('lyAdd').setAttribute('aria-expanded',v);
 function onlyC(it){const p=snapC();cur=it;seed();D.sel=D.layers[0].id;tool='move';goC(true);pushC(p);layout();strip();ui();fit()}
 $('cClr').onclick=()=>{menuL(false);const n=D.layers.length,c=cur;editC(()=>{D.layers=[];D.sel=null});const it=homeOf(c);goC(false);show(it);const last=undoC[undoC.length-1];msg('已清空 '+n+' 個圖層',null,8000,[['復原',()=>undoC[undoC.length-1]===last?stepC(undoC,redoC):msg('之後又有新的動作了，請改用「上一步」',null,3500)]])};
 $('cRaw').onclick=()=>{menuL(false);$('cFile').click()};$('cText').onclick=$('lyT').onclick=()=>{menuL(false);addText()};
-$('cFile').onchange=async e=>{const f=[...e.target.files];e.target.value='';const bad=[],L=[];for(const x of f){const it=await addBlob(x,x.name,bad);if(it){it.lay=true;L.push(it)}}if(L.length){newC(()=>L.map(it=>{const l=base({kind:'cut',it,name:it.name,own:false,lock:true});sizeTo(l,true);return l}),true);for(const it of L)store(it);msg('已放到最底下並鎖住，不會誤拖。想移動或放前面，到圖層清單點鎖頭或拖 ≡',null,5500)}if(bad.length)msg('無法讀取「'+bad[0]+'」，請先轉成 JPG 或 PNG',null,4500)};
+$('cFile').onchange=async e=>{const f=[...e.target.files];e.target.value='';const bad=[],L=[];for(const x of f){const it=await addBlob(x,x.name,bad);if(it){it.lay=true;L.push(it)}}if(L.length){newC(()=>L.map(it=>{const l=base({kind:'cut',it,name:it.name,own:false,lock:true});sizeTo(l,true);return l}),true);for(const it of L)store(it);msg('已放到最底下並鎖住，不會誤拖。想移動或放前面，到圖層清單點鎖頭或拖 ≡',null,5500)}if(bad.length)msg('無法讀取「'+bad[0]+'」：檔案可能損壞、不是圖片，或格式不支援（例如 HEIC）。請換一個檔案，或先轉成 JPG、PNG',null,4500)};
 function addText(){if(!cur&&!D.layers.length){D.w=D.h=1080}newC(()=>{const l=base({kind:'text',name:'文字',text:'輸入文字',font:'sans',color:'#ffffff',bold:true,align:'center',ol:true,ow:4,oc:'#1b1613',sh:''});l.s=D.w/900;return[l]});if(PH.matches)openS('lay');$('tx').focus();$('tx').select()}
 $('lyOne').onclick=()=>{if(onC){openS('');return show(homeOf(cur))}const it=cur;if(!it)return;const p=snapC(),l=mkCut(it);D.layers=[...D.layers,l];D.sel=l.id;tool='move';goC(true);pushC(p);layout();strip();ui();fit()};
 /* 面板收合 */
