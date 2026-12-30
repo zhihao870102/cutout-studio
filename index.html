@@ -1237,7 +1237,7 @@ bind('lS',(l,v)=>{if(v>0)about(l,mid(l),()=>l.s=clamp(v/100,.005,60))});bind('lR
 bindFx('lW',(l,v)=>l.ow=v);bindFx('lC',(l,v)=>l.oc=v);bindFx('lD',(l,v)=>l.sd=v);bindFx('lB',(l,v)=>l.sb=v);bindFx('lX',(l,v)=>l.sx=v);bindFx('lA',(l,v)=>{l.sa=v;turn('dL',v,l.kind=='text'?'drop':l.sh)});bindFx('lL',(l,v)=>l.sl=v);bindFx('lK',(l,v)=>l.sc=v);
 $('lSun').onclick=()=>{const l=selC();if(!l)return;const A=eff(l).sa,T=D.layers.filter(x=>eff(x).sh),n=T.length;editC(()=>T.forEach(x=>{free1(x);x.sa=A}));msg('已套用到 '+n+' 個有陰影的圖層',null,2500)};
 spin('dL','lA');
-bind('tx',(l,v)=>l.text=v);bind('tC',(l,v)=>l.color=v);bind('tF',(l,v)=>l.font=v);bind('tA',(l,v)=>l.align=v);bindFx('lSh',(l,v)=>l.sh=v);
+bind('tx',(l,v)=>l.text=v);$('tx').addEventListener('input',()=>{const l=selC(),s=l&&[...$('ll').children].find(x=>x.dataset.id==l.id)?.querySelector('.nm span');if(s)s.textContent=l.text.split('\n')[0]||'文字'});bind('tC',(l,v)=>l.color=v);bind('tF',(l,v)=>l.font=v);bind('tA',(l,v)=>l.align=v);bindFx('lSh',(l,v)=>l.sh=v);
 const on=(i,fn)=>$(i).onclick=()=>{const l=selC();if(l)editC(()=>fn(l))};
 on('tB',l=>l.bold=!l.bold);on('lF',l=>about(l,mid(l),()=>l.flip=!l.flip));on('lMid',l=>place(l,D.w/2,D.h/2));on('lCov',l=>sizeTo(l,true));on('lIn',l=>sizeTo(l,false));
 $('lOl').onchange=()=>{const l=selC();editC(()=>{free1(l);l.ol=$('lOl').checked})};
