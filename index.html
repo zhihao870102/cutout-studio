@@ -2094,7 +2094,7 @@ function strip(){
 }
 /* 單獨打開一張 */
 function show(it){grayAt=litAt=faceAt=false;if(cur&&cur!=it){flush(cur);endP();cur.nt=cur.mini=null}goC(false);D.sel=null;cur=it;fSel=-1;crop=null;reset();if(tool=='crop')tool='pan';if(it?.old){it.old=false;cook(it);thumb(it)}S.addBox=false;layout();strip();ui();fit();draw();$('nEmpty').hidden=!!it;if(mode=='face'&&it&&!it.faces&&!busy&&has.has('face'))findFaces(it,true)}
-const HINT={pick:'把要留的東西框起來最準，也可以點一下再按「選大」。多出來的切到「不要的」點掉。已經去好背的圖，也可以直接用「不要的」去掉一塊。',lasso:'沿著邊緣點一圈，或按住直接描。回到起點就完成。不用 AI，自己描到哪就是哪。',erase:'塗過的地方變透明。',keep:'塗回被誤刪的部分，淡色處是已去除的原圖。內部破洞可以按「補滿內部的洞」一次補滿。',wand:'點一下要去掉的顏色。Logo、簽名、印章、圖表建議先按「恢復整張」再用這個。',pan:LOW?'單指拖曳移動畫面，雙指可以縮放。':'拖曳移動畫面。用其他工具時，按住空白鍵也能拖曳。滾輪上下捲動，Ctrl＋滾輪縮放。',move:LOW?'單指拖曳移動，雙指縮放和旋轉。':'拖曳移動，拉角落縮放，拉上方圓點旋轉。'};
+const HINT={pick:'把要留的東西框起來最準，也可以點一下再按「選大」。多出來的切到「不要的」點掉。已經去好背的圖，也可以直接用「不要的」去掉一塊。',lasso:'沿著邊緣點一圈，或按住直接描。回到起點就完成。不用 AI，自己描到哪就是哪。',erase:'塗過的地方變透明。',keep:'塗回被誤刪的部分，淡色處是已去除的原圖。內部破洞可以按「補滿內部的洞」一次補滿。',wand:'點一下要去掉的顏色。Logo、簽名、印章、圖表建議先按「取消去背」再用這個。',pan:LOW?'單指拖曳移動畫面，雙指可以縮放。':'拖曳移動畫面。用其他工具時，按住空白鍵也能拖曳。滾輪上下捲動，Ctrl＋滾輪縮放。',move:LOW?'單指拖曳移動，雙指縮放和旋轉。':'拖曳移動，拉角落縮放，拉上方圓點旋轉。'};
 const TIP={pan:'拖曳移動畫面',heal:'塗滿不要的東西，邊緣多塗一點',spot:'點一下痘痘或斑點，放開就消掉',move:LOW?'單指拖曳移動，雙指縮放和旋轉':'拖曳移動，拉角落縮放，拉上方圓點旋轉'};
 function ui(){
   if(onC&&syncC())layout();const T=tool,A=arr(),C=mode=='cut';
